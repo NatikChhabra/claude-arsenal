@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Launch films (10 Dec 2026): the gate gains the tell list (a separate model with no brief lists every "any AI demo
+  would do" choice; each one is replaced) and a real ear (a native-audio model listens blind against the references).
+  `ref_compare.py` now measures sound events per minute and how far they jump over the bed, and flags both. Sound
+  numbers from Teamble and iBanPay, and the story tropes the owner rejected, are written into `launch-film.md`.
+
 - Foundation check (10 Dec 2026): new `FOUNDATION.md` lists what the arsenal holds per area (rules and memory, review,
   testing, security, Go, release and CI, CLI, launch and copy, design, research), what is installed alongside, what was
   checked and left out, and the next review date (10 Mar 2027).

@@ -43,6 +43,24 @@ def loud(p):
     quiet = sum(1 for _, v in m if v < -45) / max(1, len(m))
     return dict(I=float(g('I')), LRA=float(g('LRA')), peak=float(g('Peak')), loudest_at=top[0], silent_pct=100 * quiet)
 
+def sfx(p):
+    """Sound events the ear counts: onsets per minute (spectral flux peaks) and how far each one jumps above the bed.
+    Dec 2026: the owner called a demo 'too loud, bad SFX' at 168 onsets/min and a +7 dB median lift; the references sat
+    at 41-70/min and +3-4 dB."""
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'],
+                                     capture_output=True).stdout, np.int16).astype(np.float32) / 32768
+    n, h = 512, 256
+    if len(x) < n * 4: return dict(onsets_min=float('nan'), sfx_lift=float('nan'))
+    fr = np.lib.stride_tricks.sliding_window_view(x, n)[::h] * np.hanning(n)
+    S = np.abs(np.fft.rfft(fr, axis=1))
+    flux = np.maximum(0, np.diff(np.log1p(S * 10), axis=0)).sum(axis=1)
+    rms = 20 * np.log10(np.sqrt((fr ** 2).mean(axis=1)) + 1e-9)
+    thr = np.median(flux) * 3.0
+    pk = [i for i in range(1, len(flux) - 1) if flux[i] > thr and flux[i] == flux[max(0, i - 8):i + 8].max()]
+    lift = [rms[i + 1] - np.median(rms[max(0, i - 60):i + 1]) for i in pk]
+    return dict(onsets_min=60 * len(pk) / (len(x) / 16000), sfx_lift=float(np.median(lift)) if lift else 0.0,
+                sfx_lift_p90=float(np.percentile(lift, 90)) if lift else 0.0)
+
 def stats(p):
     dur, W, H, fps, has_a = probe(p)
     f = frames(p)
@@ -56,6 +74,7 @@ def stats(p):
              luma=round(float(luma.mean()), 1), black_pct=round(100 * float((luma.mean(axis=(1, 2)) < 25).mean()), 1),
              colourful=round(colourful, 1))
     s.update({k: round(v, 1) for k, v in (loud(p) if has_a else dict(I=float('nan'))).items()})
+    if has_a: s.update({k: round(v, 1) for k, v in sfx(p).items()})
     if not has_a: s['audio'] = 'NONE'
     return s
 
@@ -98,7 +117,8 @@ def main():
     sheet.save(os.path.join(o.out, 'sheet.jpg'), quality=88)
 
     refs = [n for n, _ in films if n not in ('OURS', 'OLD')]
-    keys = ['duration', 'size', 'cuts_per_10s', 'motion', 'still_pct', 'luma', 'black_pct', 'colourful', 'I', 'LRA', 'peak', 'loudest_at', 'silent_pct']
+    keys = ['duration', 'size', 'cuts_per_10s', 'motion', 'still_pct', 'luma', 'black_pct', 'colourful', 'I', 'LRA', 'peak', 'loudest_at', 'silent_pct',
+            'onsets_min', 'sfx_lift', 'sfx_lift_p90']
     L = ['# Reference gate', '', 'Rows are what the viewer feels. motion = mean frame-to-frame change (0-255 luma at 10 fps);',
          'still_pct = share of moments with no visible change; I/LRA/peak = EBU R128 of the mix.', '',
          '| metric | ' + ' | '.join(n for n, _ in films) + ' |', '|---|' + '---|' * len(films)]
@@ -113,6 +133,8 @@ def main():
         elif us['I'] == us['I'] and us['I'] < med('I') - 4: gaps.append(f"mix {us['I']} LUFS vs {med('I'):.1f}: too quiet next to the references")
         if us.get('silent_pct', 0) > med('silent_pct') + 15: gaps.append(f"silence {us['silent_pct']}% of the film vs {med('silent_pct'):.0f}%")
         if us['colourful'] < 0.5 * med('colourful'): gaps.append(f"colourfulness {us['colourful']} vs {med('colourful'):.1f}: reads flat and grey")
+        if us.get('onsets_min', 0) > 1.6 * med('onsets_min'): gaps.append(f"sound events {us['onsets_min']}/min vs {med('onsets_min'):.0f}: too many hits, every click is sounded")
+        if us.get('sfx_lift', 0) > med('sfx_lift') + 2: gaps.append(f"sound events jump {us['sfx_lift']} dB over the bed vs {med('sfx_lift'):.1f}: SFX too loud against the music")
     L += ['', '## Gaps against the references', ''] + ([f'- {g}' for g in gaps] or ['- none measured; now judge the sheet: would a stranger put OURS in the same league as each reference, beat by beat?'])
     L += ['', '## How to read the sheet', '',
           'Look along each row: is OURS showing a real product surface as large, as lit and as composed as the reference at the',
