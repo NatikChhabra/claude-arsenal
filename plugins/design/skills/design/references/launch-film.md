@@ -95,6 +95,21 @@ chromatic aberration on text, glitch transitions as decoration, particles with n
   ticks louder than the hit = remix.
 - Mix: `loudnorm` to -14 LUFS (social) or -16 (YouTube), true peak -1.5 dBTP; check the encoded file again.
 
+### Sound numbers that matter (measured Dec 2026, `ref_compare.py` rows `onsets_min`, `sfx_lift`)
+
+- Teamble 41 sound events a minute, iBanPay 70, both sitting +3 to +4 dB over the bed (p90 about +8). A cut the
+  owner called "too loud, bad SFX" ran 168 a minute at +7 dB (p90 +14): every keystroke, line and card had a sound.
+- iBanPay's events lock to the music's 100 BPM grid. Put cues on the beat grid of the bed, not on every UI change.
+- Reference cues are airy (spectral centroid 2-2.7 kHz); stacked sub hits and booms read as trailer stock.
+
+### Story tropes that read as AI (owner, Dec 2026)
+
+- "Something breaks" told with a red stamp, a snapping link, a red flash and a shake. Every launch film tells the
+  break; find the product's own angle (what it makes quiet, what it makes possible) and tell that instead.
+- Whooshes on every camera move, impacts on every reveal, risers into every turn.
+- One flat accent on near-black with no value range. On a dark-only brand, use light as the material: deep blacks,
+  lit surfaces, light sources, the brand colour as light rather than a fill, real weight contrast in type.
+
 ## 6. Copy in the film
 
 Plain, specific, under 9 words a line, the product's real nouns and dates. Run `tools/taste/copy-lint.mjs` on the
@@ -114,6 +129,17 @@ python tools/ref_compare.py --ours cut.mp4 --old last_rejected.mp4 \
    told to compare and never to score) answers, row by row: is OURS showing a real product surface as large, lit and
    composed as the reference at the same beat? Any "no" is a fix.
 3. OURS must visibly beat OLD on every row. If it does not, it is not an improvement, whatever any score says.
-4. Only then does the owner see it, with the sheet beside it.
+4. **The tell list (permanent, Dec 2026).** A separate model that has not seen the brief, the script or any earlier
+   cut gets only the frames (contact sheet plus the key stills) and the audio stems. It lists every shot, camera move,
+   transition, sound and colour or type choice that "any AI demo would do". Each item it names is replaced with a
+   different idea, not tuned. A shorter list after tuning is not a pass; an empty list on a fresh model is.
+5. **A real ear on the sound.** Claude cannot hear. A model that takes audio natively (Gemini through the owner's
+   free lane or agy) listens blind to our mix and the reference mixes at matched beats and says which sounds feel
+   cheap, stock or too loud. Iterate until it prefers ours or cannot tell them apart. When sound is the open
+   question, give the owner 2-3 ten-second sound directions to pick from by ear.
+6. Only then does the owner see it, with the sheet beside it.
+
+Numbers alone never pass a film: the measured gaps catch omissions, the tell list and the listening catch the
+generic.
 
 Model 1-10 scores may still be collected as notes; they never gate a film.
