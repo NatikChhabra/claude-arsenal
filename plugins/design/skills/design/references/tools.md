@@ -208,6 +208,10 @@ tech pages, licensed photos, `consistency.mjs` (100+ browser checks at 1440/1024
 - For a site: build with its dealer and starter, keep THIS skill's taste rules where they are stricter (no purple-blue,
   dark by default for the owner's own tools, the anti-generic test), then run both gates: its `gate.mjs` at PASS and
   this skill's lint, preflight and inspect at 0 FAIL.
+- Tested 10 Dec 2026 on the rejected first site draft (owner: 0/10): `GATE: FAIL 17`. Real bugs our checkers passed: the
+  nav button 24px off screen at 320, a stat bigger than the h1, a hero line cut by the fold on a phone, text on stray left
+  lines. The rest were structure FAILs (`container-edges`, `.wrap`) because the page was not built on the kit's starter:
+  build on `assets/starter.html` so those hold by construction.
 - Our 2.1 `lint.mjs` / `inspect.mjs` stay: they cover apps, video HTML and the house rules the kit does not.
 
 ## Not adopted (and why)
