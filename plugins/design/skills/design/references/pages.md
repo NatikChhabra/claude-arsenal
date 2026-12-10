@@ -231,6 +231,7 @@ app. The same button sits in the sticky header, the hero and the footer, each at
 - `<title>` 50-60 characters, unique per page, the reader's phrase first ("Stools for small kitchens | Brand"). Meta description 120-160 characters, a real sentence.
 - `<link rel="canonical">` on every indexable page. `hreflang` (plus `x-default`) on multilingual sites. `noindex` on staging and preview hosts.
 - Open Graph `og:title`, `og:description`, `og:image`, `og:url`, `og:type` + `twitter:card` = `summary_large_image`. OG image design and sizes: decks.md (Social and OG images).
+- Before ship: the micro-detail checklist, blind 5-second test, real-speed scroll and throttled perf gate in `first-impression.md`.
 - Favicon set: `favicon.svg` (with a dark-mode media query if needed), a 32px `favicon.ico` fallback, a 180×180 `apple-touch-icon`, a web manifest with 192 and 512px icons (plus a maskable 512). Drawing them: systems.md (Brand identity).
 - JSON-LD where true: `Organization`, `Product` (+ `Offer` with real price), `LocalBusiness` (address, hours, geo), `Event`, `Article`, `BreadcrumbList`.
 - Content is in the HTML. SPAs server-render or pre-render indexable pages and update `document.title` and meta per route.

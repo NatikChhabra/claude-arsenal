@@ -14,6 +14,7 @@ Use when: creating a brand identity (wordmark, symbol, app icons), building or d
 ## Brand identity (when there is no brand yet)
 
 - Never redraw or imitate a real company's logo (process.md §14). For a new brand, derive the mark from the inventory (the name's meaning, the product's object, the place), never from the category (no lightbulbs, rockets, abstract swooshes, gradient orbs).
+- Brand not yet known to the audience: always the mark plus the wordmark together, never a bare minimal symbol (`first-impression.md` §5).
 - Start with a wordmark: the brand name set in the chosen display face, then hand-tuned (kerning pairs, one custom letter or ligature at most, tracking tightened for the display size). A symbol is earned only when the product needs an app icon, favicon or avatar that the wordmark cannot fill.
 - When the owner calls a mark "AI-looking": the fix is a hand, not more polish. Make 3-4 marks that each carry a different
   maker's trace (a stencil with real bridges, a script with one swash, a hand-inked object plus a plain lowercase word,

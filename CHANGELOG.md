@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- design (10 Dec 2026): new `references/first-impression.md` from a pre-launch site and film round: blind 5-second
+  first-impression test plus a dead-startup audit, a micro-detail checklist (favicon, title, selection, focus, tabular
+  figures, quotes, widows, autofill, states, print, 404, confirmation email, OG, alt), a real-speed scroll recording and
+  4 to 6x CPU-throttle perf budgets, a waitlist-vs-login form check, the mark-plus-wordmark logo rule and a review cap
+  (one top-model review plus one blind review). `launch-film.md` gains three film rules (copy one reference shot by
+  shot, never music-only, model scores never gate). Wired into SKILL.md, process.md, pages.md and systems.md.
+
 - Launch films (10 Dec 2026): the gate gains the tell list (a separate model with no brief lists every "any AI demo
   would do" choice; each one is replaced) and a real ear (a native-audio model listens blind against the references).
   `ref_compare.py` now measures sound events per minute and how far they jump over the bed, and flags both. Sound

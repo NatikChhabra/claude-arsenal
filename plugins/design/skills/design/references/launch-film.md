@@ -110,6 +110,12 @@ chromatic aberration on text, glitch transitions as decoration, particles with n
 - One flat accent on near-black with no value range. On a dark-only brand, use light as the material: deep blacks,
   lit surfaces, light sources, the brand colour as light rather than a fill, real weight contrast in type.
 
+### Film rules added Dec 2026 (owner rejected v9 and v10 on these)
+
+- **Copy one reference's structure, shot by shot.** Pick the single best-fitting launch film, write its shot log (time, what is on screen, why it works), and build ours beat for beat against it. Show the plan to the owner before building. Blending three references gives a film that is none of them.
+- **Never ship music-only.** Every film has a produced beat bed plus designed SFX on the motion inside shots (section 5). A guitar or pad alone reads as "zero"; the owner rejected it. Check the bed has a pulse and the SFX count per minute is within the references' range.
+- **Model scores never gate.** Blind model scores sat about 6 points above the owner's. The gate is the side-by-side sheet against the references (section 7) and the owner's look.
+
 ## 6. Copy in the film
 
 Plain, specific, under 9 words a line, the product's real nouns and dates. Run `tools/taste/copy-lint.mjs` on the
