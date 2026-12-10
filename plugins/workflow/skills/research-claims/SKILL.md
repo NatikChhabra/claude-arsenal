@@ -29,7 +29,9 @@ claim is the main risk.
    ("X before the midpoint; Y after").
 5. **Docs go stale.** Before "not possible" or "it doesn't do X", check the real thing (its UI, source, settings).
 6. **Ask what the source can't answer;** never ask what it already answers.
-7. **Live context first.** Before building on a topic, check the news, trends and collaborations around it; a missed
+7. **A number comes with its bar and its noise.** Write the pass bar before you see the result. A measured number
+   names what was measured, on what input, and how much it moves between runs; a gain smaller than that is noise.
+8. **Live context first.** Before building on a topic, check the news, trends and collaborations around it; a missed
    live event made one piece of work stale on arrival.
 
 ## Output

@@ -12,6 +12,9 @@ status: beta
    running.
 2. **Hand-off:** ONE STATUS block that REPLACES the last one (in the task's `BRIEF.md`, or the project's hand-off file):
    done (with numbers + file paths), open, the exact next command, blockers. Older blocks move to the `_archive.md` file.
+   Date and time the block ("true at <time>; re-check live state"). Tag each open item `read`, `ran` or `assumed`.
+   A "Reversed" list names each decision that was undone this session and why, so the next session does not redo it.
+   Link to files and PRs instead of restating them.
 3. **Nothing lost:** every new preference or decision of the user's from this session is in its file (their words
    verbatim + the time). The page they read for "next steps" is updated if the plan, schedule or scripts changed.
 4. **Repeat check:** anything the user said more than once this session is now a hook, a script check or a skill step,
