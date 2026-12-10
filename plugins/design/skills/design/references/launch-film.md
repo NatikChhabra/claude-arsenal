@@ -67,7 +67,11 @@ Warp, Arc launch videos, Neural DSP Quad Cortex mini. Library and per-film notes
 
 Scene rules that make CSS 3D look like film, not a slideshow:
 - Orbit camera = `translateZ(-dist) rotateX(-pitch) rotateY(-yaw) translate3d(-target)`; keyframe target, dist, yaw,
-  pitch with in-out easing; never animate more than two of them hard at once.
+  pitch through a Catmull-Rom spline, plus a slow sine drift (about 10 px, 1 degree). Never ease in-out per key:
+  the camera stops at every key and the gate reads it as dead air (proof v2: 35% still moments; spline: 6%). Ease
+  only the first and last key. Never animate more than two of them hard at once.
+- Light acts: start dark, cut to a lit warm-white stage for the explanation, flood the accent colour on the hit.
+  One dark-only palette measured colourfulness 12 vs 34 in the refs; the three acts measured 59.
 - Depth of field: per plane, `blur(k * |depth - focus| / depth)`; depth from `DOMMatrix(view).transformPoint()`.
 - Light: a moving specular sheen (linear-gradient band, screen blend) when a plane turns; a soft coloured glow plane
   far behind the subject; `-webkit-box-reflect` for a floor; a radial vignette; animated grain (feTurbulence seed per
