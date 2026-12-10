@@ -5,6 +5,8 @@ YouTube creator pipeline, video editing, personal edits, an exam study system, m
 paper release and outreach, trial prep for advocates, and working rules with safety hooks. Several projects feed it: each one leaves it a little better (`GROWTH.md`, skill
 `arsenal-update`).
 
+What the arsenal covers per area, what runs alongside it and the next review date: [FOUNDATION.md](FOUNDATION.md).
+
 ## Plugins
 
 | Plugin | What it is for |
@@ -98,6 +100,9 @@ Each skill carries `status: draft` (outline, untested), `beta` (used on real wor
 | [pre-report-secrets-scan](plugins/workflow/skills/pre-report-secrets-scan/SKILL.md) | Redact secrets and personal data from a log, bug report or issue before it is shared, with a findings list |
 | [android-adb-drive](plugins/workflow/skills/android-adb-drive/SKILL.md) | Drive an app on an Android phone over adb without mis-taps: focus and notification guard, saved and restored settings, screen as tappable labels |
 | [app-release-gate](plugins/workflow/skills/app-release-gate/SKILL.md) | Gate an app release: rehearse the real flows, start the installed build in CI, pretend hardware with retry budgets, a local diary for reports, staged rollout, one-click publish |
+| [diff-review](plugins/workflow/skills/diff-review/SKILL.md) | Review a diff before merge: gate integrity first, spec and standards apart, breaking surface, the one safety fact proven by running code |
+| [cli-design](plugins/workflow/skills/cli-design/SKILL.md) | Make a CLI people and agents can run without guessing: help with examples, exit codes, streams, JSON, dry-run, idempotent safe writes |
+| [oss-release-gate](plugins/workflow/skills/oss-release-gate/SKILL.md) | Gate the first public release of an open-source CLI or library: real test counts, lint and vuln scans in CI, hardened CI, signed reproducible builds, docs match --help |
 
 ### music-studio
 | Skill | What it does |

@@ -29,7 +29,12 @@ Load at the start of every session. The full rule set, with why and how to apply
    ("verified after reload <time>"). Can't read it back: say so and what to check, never "done". A done line names
    the command run this turn and its result; "should work" means unchecked. A helper's "done" is checked in the diff.
    **7b. Root cause first, three fixes at most:** reproduce, trace, one hypothesis at a time; after three failed
-   fixes stop and decide the redesign with the user.
+   fixes stop and decide the redesign with the user. Before any theory, build one fast command that goes red on the
+   exact symptom; shrink the input until it still fails; the regression test is written red before the fix; tag
+   temporary debug output so one grep removes it.
+   **7c. Simplest change that meets the bar** (Karpathy's autoresearch rules): write the pass bar before the run, run
+   a baseline first, touch only what the goal needs; equal result with less code is a win, a tiny gain with messy
+   code is a loss. Reviews: skill `diff-review`.
 8. **Native settings only.** Never persist a setting with a startup task, logon script or anything that autostarts.
 9. **Install what helps.** Download any useful tool, model or reference without asking; name source + size in one line;
    reputable sources only; prefer what is already installed.

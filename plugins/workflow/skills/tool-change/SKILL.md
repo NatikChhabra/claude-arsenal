@@ -24,6 +24,8 @@ status: beta
    files by window: grep, then Read offset/limit.
 2. A bug: grep every caller first; fix the root cause once in the shared code, never per caller.
 3. Make the change. A new branch or rule gets one test in the project's self-test (same style as its neighbours).
+   The test must earn its place: it fails if the code is wrong (show it red on the old code, green on the fix), it
+   checks our code and not the library, and it is quicker to read than the code it guards.
 4. Update the manual entry. A new tool without an entry should fail the self-test (add that check if it is missing).
    A new skill must be named in CLAUDE.md "Skills". A new or changed skill passes this plugin's
    `python scripts/skill_lint.py <skills dir>` with 0 FAIL (frontmatter, links, dashes, supply-chain tells). A skill
@@ -32,7 +34,8 @@ status: beta
    holds where the first slipped, and quote the slip in the hand-off.
 5. Run the self-test (detached when it is long; working-rules U3). Don't edit tracked files while it runs if it checks
    git status. Environment-only SKIPs are named in the manual.
-6. A gated tool (anything that refuses a release, an upload, a commit): `/code-review low` before the push.
+6. A gated tool (anything that refuses a release, an upload, a commit): `/code-review low` before the push, and the
+   gate-integrity list in skill `diff-review` step 2 (no test removed, no threshold raised, no new suppression).
 7. A changed rule: skill `drift-sweep`. A hook change: prove it with a fake JSON on stdin and a fresh headless session
    (working-rules 7). Then pull, commit, push.
 

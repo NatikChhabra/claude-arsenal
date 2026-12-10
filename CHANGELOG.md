@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- Foundation check (10 Dec 2026): new `FOUNDATION.md` lists what the arsenal holds per area (rules and memory, review,
+  testing, security, Go, release and CI, CLI, launch and copy, design, research), what is installed alongside, what was
+  checked and left out, and the next review date (10 Mar 2027).
+- workflow: three new skills, each run on a real Go CLI before launch: `diff-review` (gate integrity, spec vs
+  standards, breaking surface, the safety fact proven by running code), `cli-design` (14 checks), `oss-release-gate`
+  (counted tests, linters and govulncheck in CI, hardened CI, GoReleaser with signatures, docs match --help, time to
+  first success, open-sourcing checklist).
+- workflow: working-rules 7b red command first and 7c simplest change that meets the bar; session-end dated hand-off
+  with read/ran/assumed tags and a reversed list; research-claims bar before results; arsenal-update learning filter;
+  tool-change test value bar and gate-integrity check. Ideas from gstack, mattpocock/skills, cursor pstack, Trail of
+  Bits and karpathy/autoresearch (UPGRADES.md).
+- registry: 9 rows (gstack, mattpocock, cursor plugins, samber Go skills, cxuu, Trail of Bits, Anthropic official review
+  plugins, devmarketing-skills, karpathy).
+
 - design: Film mode for product demos and launch films. New `references/launch-film.md` (why four demo rounds that
   passed every checker were rated 0-2 by the owner, the bar from his references, 3D UI planes in HTML, VFX, sound
   design, the reference gate) and `references/launch-refs.md` (12 launch films and the dev-tool sites to beat).
