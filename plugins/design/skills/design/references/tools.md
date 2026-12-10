@@ -179,6 +179,41 @@ python ${CLAUDE_SKILL_DIR}/tools/still_check.py --selftest
 - Never set `TOGETHER_API_KEY` for it (paid image API); never install its `install-hook.mjs` edit-time hook.
 - Not for Operate, Read, Experience, Ad or Video work: its themes are web-page materials.
 
+## Films: scene_frames --blur and ref_compare (launch-film.md)
+
+- `scene_frames.mjs --blur N [--shutter 0.5]` renders N sub-frames per frame and averages them (ffmpeg `tmix`), the
+  motion blur a 180 degree film shutter gives. Use it for final renders only; `--at` checks ignore it.
+- `ref_compare.py` is the film gate: a side-by-side sheet of OURS, OLD and the references at matched beats, plus measured
+  motion, still moments, brightness, colourfulness, cut rate and EBU R128 loudness, and the gaps against the reference
+  median. First run (10 Dec 2026) on the demo the owner rated 0-2: motion 1.85 vs 7.4, still 38% vs 10%, -20 vs -12.5
+  LUFS. Exit 0 always: the gaps are facts to fix and the sheet is read side by side, never scored.
+
+## copy-lint (taste-skill 2.5.1, zero deps)
+
+`node tools/taste/copy-lint.mjs <files>` counts the tells of model-written copy (slop words, stock lines, two-fragment
+headings, contrast frames, virtue words, invented stat strips, default-cast names) in HTML, .md and .txt, about 30 ms a
+page. FAIL blocks. Use it on sites, launch posts, READMEs, film scripts and end cards. Upstream rules:
+`copy-tells-upstream.md`.
+
+## taste-skill 2.5 kit (sites, installed beside this skill)
+
+Our `lint.mjs` and `inspect.mjs` are the taste-skill 2.1 checkers, which upstream replaced in 2.5.0 (Nov 2026) with a
+whole page kit: tested hero layouts, palettes and type by trade, real UI fragments, scroll moments, WebGL effects only on
+tech pages, licensed photos, `consistency.mjs` (100+ browser checks at 1440/1024/768/390) and a finish gate
+(`gate.mjs`: one line, `GATE: PASS` or FAIL). It is about 40 MB of assets, so it is installed, not vendored:
+
+- Install pinned: `git clone https://github.com/Leonxlnx/taste-skill <tools-root>/taste-skill && git -C <tools-root>/taste-skill checkout 952435f`
+  (2.5.1), then point Claude at `skills/taste-skill/SKILL.md` for Persuade builds. Do not run its `install.sh` into
+  `~/.claude` and do not enable its Stop hook globally: arm the gate per build (`gate.mjs --start`).
+- For a site: build with its dealer and starter, keep THIS skill's taste rules where they are stricter (no purple-blue,
+  dark by default for the owner's own tools, the anti-generic test), then run both gates: its `gate.mjs` at PASS and
+  this skill's lint, preflight and inspect at 0 FAIL.
+- Tested 10 Dec 2026 on the rejected first site draft (owner: 0/10): `GATE: FAIL 17`. Real bugs our checkers passed: the
+  nav button 24px off screen at 320, a stat bigger than the h1, a hero line cut by the fold on a phone, text on stray left
+  lines. The rest were structure FAILs (`container-edges`, `.wrap`) because the page was not built on the kit's starter:
+  build on `assets/starter.html` so those hold by construction.
+- Our 2.1 `lint.mjs` / `inspect.mjs` stay: they cover apps, video HTML and the house rules the kit does not.
+
 ## Not adopted (and why)
 
 - **impeccable CLI and hooks:** its new-design step always calls their server, the hooks download and run a binary, and session hooks run unsandboxed. Its rules are folded into these references instead. If its 62-rule detector is ever wanted:

@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- design: Film mode for product demos and launch films. New `references/launch-film.md` (why four demo rounds that
+  passed every checker were rated 0-2 by the owner, the bar from his references, 3D UI planes in HTML, VFX, sound
+  design, the reference gate) and `references/launch-refs.md` (12 launch films and the dev-tool sites to beat).
+- design: new `tools/ref_compare.py`, the film gate: a side-by-side sheet of our cut, the old cut and the references at
+  matched beats, plus measured motion, still moments, brightness, colour, cut rate and loudness gaps. Films no longer
+  ship on a model score (they ran 3-6 points above the owner).
+- design: `scene_frames.mjs --blur N [--shutter 0.5]`: real motion blur from averaged sub-frames.
+- design: `tools/taste/copy-lint.mjs` from taste-skill 2.5.1 (MIT) for model-copy tells in pages, posts, READMEs and
+  film scripts; tools.md says how to install the 2.5 page kit pinned and run its gate for sites.
+- registry: launch films, demos and sites section (13 rows).
+
 - design: `preflight.mjs` now skips a line carrying `design-ignore` (or `taste-skill-ignore`), as references/tools.md
   already promised; before this a stated exception still counted as a hard violation.
 - workflow app-release-gate: step 13, web and AI-backed apps: a realistic fake (real reply time, voice, mic, errors,

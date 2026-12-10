@@ -37,6 +37,7 @@ My house standard for anything people look at: pages, apps, games, decks, thumbn
 | Experience | games, music/learning apps, toys, celebrations, 3D | loud where earned | juice on rewards, ceremonies | `experience.md` |
 | Ad | posters, flyers, hiring and business ads, menus, in-game and RP signs and billboards, animated GIF/MP4 loops | loud, one subject, one line, real business inventory, one vernacular | one motion the place owns, then a long hold | `ads.md`, `decks.md` |
 | Video | thumbnails, Shorts/Reel covers, in-video text, captions, overlays, motion graphics, composites, edit feel | loud, read at phone size, one focal point per moment | eased and weighted, on the hit frame, exits mirror entrances | `video.md`, `edit.md` |
+| Film | product demos, launch films, explainers, trailers, README hero clips | one concept, the real product UI on planes in 3D space, a grand moment, designed sound | camera moves that ease and settle, motion blur, depth of field | `launch-film.md`, `launch-refs.md` |
 
 A product site that shows its app is Persuade; the interface fragments inside it follow Operate. An HTML overlay template rendered into video is Video, not Persuade.
 
@@ -89,6 +90,8 @@ Full catalogue: `tells.md` (Video tells: `video.md`, `edit.md`).
 
 Every scored row ≥8.5 (8.5 = meets the published spec or the pro reference; `process.md` §10), 0 FAIL, plus a fresh blind review by a reviewer with no build context. Iterate while the score rises; stop on plateau or oscillation and report the score as found, never rounded up.
 
+Films and demos never ship on a score. Model reviewers rated four demos 7-10 that the owner rated 0-2: the checkers prove the absence of mistakes, not the presence of craft. A film ships only after `ref_compare.py` puts it beside 2-3 references and the previous cut, every measured gap is fixed, and it visibly beats the old cut on every row of the sheet (`launch-film.md` 7). Sites built with the taste kit also need its `gate.mjs` at `GATE: PASS`.
+
 ## References (read the ones the task touches)
 
 | File | Covers |
@@ -105,6 +108,9 @@ Every scored row ≥8.5 (8.5 = meets the published spec or the pro reference; `p
 | `references/experience.md` | games and game UI, rewards, juice, celebrations, XP and streaks, 3D, canvas, read-at-distance |
 | `references/video.md` | Video mode: thumbnails, Shorts/Reel covers, single and album covers, captions and overlays, composites, feed tests, blind readers |
 | `references/edit.md` | Video mode: motion for video, camera, sound feel, music levels, film look, video QC |
+| `references/launch-film.md` | Film mode: why our demos failed, the bar, 3D UI planes in HTML, VFX, sound design, the side-by-side reference gate |
+| `references/launch-refs.md` | the reference library: 12 launch films and the dev-tool sites to beat, with what to take from each |
+| `references/copy-tells-upstream.md` | taste-skill's catalogue of model-written copy tells (MIT), counted by `tools/taste/copy-lint.mjs` |
 | `references/copy.md` | headlines, CTAs, errors, empty states, app words, formatting |
 | `references/systems.md` | brand identity, brand characters and app icons, tokens, DESIGN.md templates, brand-system lessons, brand library fetch, style by domain |
 | `references/ads.md` | business, hiring and event ads, in-game and RP signs: inventory, vernacular, words, real over generated, one motion idea, review |
@@ -120,7 +126,9 @@ node ${CLAUDE_SKILL_DIR}/tools/taste/inspect.mjs <url|index.html> [--app|--video
 python ${CLAUDE_SKILL_DIR}/tools/still_check.py <png|jpg|gif|mp4 ...> --as thumbnail|ad|ingame|cover|story [--words "..."] [--vs last pieces]   # finished graphic at its real viewing size
 python ${CLAUDE_SKILL_DIR}/tools/paper_kit.py sheet|tape|stamp|mark OUT.png   # paper, tape, stamp ink and sample watermark layers for print-look ads (ads.md 8)
 python ${CLAUDE_SKILL_DIR}/tools/song_shape.py SONG.wav OUT.json   # a track's real loudness shape and silent gaps, for covers, Canvas and visualisers (video.md 7)
-node ${CLAUDE_SKILL_DIR}/tools/scene_frames.mjs page.html cues.json OUT [--at 2.5,9.3] [--audio mix.wav --mp4 ad.mp4]   # built vertical ad: page with render(t) -> exact frames (ads.md 9)
+node ${CLAUDE_SKILL_DIR}/tools/scene_frames.mjs page.html cues.json OUT [--at 2.5,9.3] [--blur 4] [--audio mix.wav --mp4 ad.mp4]   # page with render(t) -> exact frames, real motion blur (ads.md 9, launch-film.md 3)
+python ${CLAUDE_SKILL_DIR}/tools/ref_compare.py --ours cut.mp4 [--old last.mp4] --ref Name=ref.mp4 ... --out cmp/   # films: side-by-side sheet + measured gaps vs references (launch-film.md 7)
+node ${CLAUDE_SKILL_DIR}/tools/taste/copy-lint.mjs <page.html|draft.md ...>   # model-copy tells in pages, posts, scripts, READMEs; 0 FAIL
 ```
 
 Use `--app` for Operate screens and `--video` for HTML that renders into video or thumbnails (or set `"kind"` in `.design-check/direction.json`). The inspector writes to `.design-check/inspect/` in the project: open every screenshot it lists, then delete the folder (or gitignore it) when done. The checkers encode a strict house taste. A deliberate exception gets a `design-ignore` comment (the old `taste-skill-ignore` still works) and a one-sentence reason in the report. Every finished still or loop (thumbnail, poster, ad, sign, cover, GIF) passes `still_check.py` with 0 FAIL before anyone sees it; rendered video is also judged by the frame checks in `video.md` and `edit.md`. Details in `references/tools.md`.

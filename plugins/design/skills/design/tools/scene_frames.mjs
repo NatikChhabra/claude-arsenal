@@ -4,6 +4,7 @@
 // frame: ads.md section 9. Deterministic (no wall-clock animation), so a re-render after one fix is identical elsewhere.
 //
 //   node scene_frames.mjs page.html cues.json OUTDIR [--fps 30] [--size 1080x1920] [--at 2.5,9.3,20.6] [--audio mix.wav --mp4 out.mp4]
+//        [--blur 4 [--shutter 0.5]]
 //
 // The page contract:
 //   - window.render(t) draws the frame for t seconds. Use only t (and your cue times) for motion: no CSS transitions,
@@ -13,6 +14,9 @@
 //     arrive as window.CUES and window.CAPS before the first render, so timing lives in one file next to the VO's
 //     lines.json and a re-time never touches the page.
 // --at renders only those times (fast checks of the risky beats); otherwise every frame 0..dur.
+// --blur N: real motion blur. Each output frame averages N sub-frames spread over the shutter (default 0.5 = a
+//   180 degree film shutter), so a fast camera move smears like a camera and not like a slideshow. Costs N times the
+//   render; use it for the final render, never for --at checks. Needs ffmpeg.
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,7 +36,10 @@ const opt = k => { const i = a.indexOf(k); return i > 0 ? a[i + 1] : null; };
 const fps = +(opt('--fps') || 30);
 const [W, H] = (opt('--size') || '1080x1920').split('x').map(Number);
 const cfg = JSON.parse(fs.readFileSync(cueFile, 'utf8'));
-const times = opt('--at') ? opt('--at').split(',').map(Number) : [...Array(Math.ceil(cfg.dur * fps)).keys()].map(i => i / fps);
+const blur = opt('--at') ? 1 : Math.max(1, Math.round(+(opt('--blur') || 1)));
+const shutter = Math.min(1, Math.max(0.05, +(opt('--shutter') || 0.5)));
+const base = opt('--at') ? opt('--at').split(',').map(Number) : [...Array(Math.ceil(cfg.dur * fps)).keys()].map(i => i / fps);
+const times = blur > 1 ? base.flatMap(t => [...Array(blur).keys()].map(k => t + (k * shutter) / (fps * blur))) : base;
 
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: W, height: H } });
@@ -41,14 +48,24 @@ await p.goto('file://' + path.resolve(page));
 await p.waitForFunction(() => document.title === 'ready' || document.title === 'fit', null, { timeout: 60000 });
 await p.evaluate(c => { window.CUES = c.cues || []; window.CAPS = c.caps || []; }, cfg);
 fs.mkdirSync(out, { recursive: true });
+const sub = blur > 1 ? path.join(out, '_sub') : out;
+fs.mkdirSync(sub, { recursive: true });
 let i = 0;
 for (const t of times) {
   await p.evaluate(t => window.render(t), t);
-  await p.screenshot({ path: `${out}/f${String(i++).padStart(5, '0')}.png` });
+  await p.screenshot({ path: `${sub}/f${String(i++).padStart(5, '0')}.png` });
 }
 await b.close();
 if (errs.length) { console.error('page errors:\n' + errs.join('\n')); process.exit(1); }
-console.log(`${i} frames -> ${out}`);
+if (blur > 1) {
+  // average each group of N sub-frames into one frame: tmix over N, keep the last of every group
+  const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps * blur), '-i', `${sub}/f%05d.png`, '-vf',
+    `tmix=frames=${blur},select='not(mod(n+1\\,${blur}))'`, '-fps_mode', 'passthrough', '-start_number', '0', `${out}/f%05d.png`], { stdio: 'inherit' });
+  if (r.status) process.exit(r.status);
+  fs.rmSync(sub, { recursive: true, force: true });
+  i = base.length;
+}
+console.log(`${i} frames -> ${out}` + (blur > 1 ? ` (motion blur: ${blur} sub-frames, shutter ${shutter})` : ''));
 
 const mp4 = opt('--mp4');
 if (mp4 && !opt('--at')) {
