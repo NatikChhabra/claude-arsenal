@@ -61,6 +61,22 @@ def sfx(p):
     return dict(onsets_min=60 * len(pk) / (len(x) / 16000), sfx_lift=float(np.median(lift)) if lift else 0.0,
                 sfx_lift_p90=float(np.percentile(lift, 90)) if lift else 0.0)
 
+def harsh(p):
+    """Harsh transients: how far the 2-6 kHz band jumps over its own 1 s running median, in 20 ms windows, plus true peak.
+    Dec 2026: the owner got a headache on studio headphones from one snare/crash hit in a film whose loudness and
+    onset numbers all passed. It sat +12.6 dB over its band median; iBanPay +11.3, Teamble +10.5 (p99 about +7.7)."""
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', '32000', '-f', 's16le', '-'],
+                                     capture_output=True).stdout, np.int16).astype(np.float32) / 32768
+    n = 640
+    if len(x) < n * 60: return dict(harsh_max=float('nan'), harsh_p99=float('nan'))
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / 32000); X[(f < 2000) | (f > 6000)] = 0
+    b = np.fft.irfft(X, len(x))[:len(x) // n * n].reshape(-1, n)
+    e = 20 * np.log10(np.sqrt((b ** 2).mean(axis=1)) + 1e-9)
+    pad = np.pad(e, 25, mode='edge'); med = np.median(np.lib.stride_tricks.sliding_window_view(pad, 51), axis=1)
+    ex = np.where(med > e.max() - 35, e - med, -99)  # only where a bed is playing: a hit out of silence is not harshness
+    ex[:25] = ex[-25:] = -99                         # the first and last 0.5 s have no running median to compare with
+    return dict(harsh_max=float(ex.max()), harsh_p99=float(np.percentile(ex[ex > -99], 99)), harsh_at=float(np.argmax(ex) * n / 32000))
+
 def stats(p):
     dur, W, H, fps, has_a = probe(p)
     f = frames(p)
@@ -74,7 +90,7 @@ def stats(p):
              luma=round(float(luma.mean()), 1), black_pct=round(100 * float((luma.mean(axis=(1, 2)) < 25).mean()), 1),
              colourful=round(colourful, 1))
     s.update({k: round(v, 1) for k, v in (loud(p) if has_a else dict(I=float('nan'))).items()})
-    if has_a: s.update({k: round(v, 1) for k, v in sfx(p).items()})
+    if has_a: s.update({k: round(v, 1) for k, v in sfx(p).items()}); s.update({k: round(v, 1) for k, v in harsh(p).items()})
     if not has_a: s['audio'] = 'NONE'
     return s
 
@@ -118,7 +134,7 @@ def main():
 
     refs = [n for n, _ in films if n not in ('OURS', 'OLD')]
     keys = ['duration', 'size', 'cuts_per_10s', 'motion', 'still_pct', 'luma', 'black_pct', 'colourful', 'I', 'LRA', 'peak', 'loudest_at', 'silent_pct',
-            'onsets_min', 'sfx_lift', 'sfx_lift_p90']
+            'onsets_min', 'sfx_lift', 'sfx_lift_p90', 'harsh_max', 'harsh_p99', 'harsh_at']
     L = ['# Reference gate', '', 'Rows are what the viewer feels. motion = mean frame-to-frame change (0-255 luma at 10 fps);',
          'still_pct = share of moments with no visible change; I/LRA/peak = EBU R128 of the mix.', '',
          '| metric | ' + ' | '.join(n for n, _ in films) + ' |', '|---|' + '---|' * len(films)]
@@ -135,6 +151,9 @@ def main():
         if us['colourful'] < 0.5 * med('colourful'): gaps.append(f"colourfulness {us['colourful']} vs {med('colourful'):.1f}: reads flat and grey")
         if us.get('onsets_min', 0) > 1.6 * med('onsets_min'): gaps.append(f"sound events {us['onsets_min']}/min vs {med('onsets_min'):.0f}: too many hits, every click is sounded")
         if us.get('sfx_lift', 0) > med('sfx_lift') + 2: gaps.append(f"sound events jump {us['sfx_lift']} dB over the bed vs {med('sfx_lift'):.1f}: SFX too loud against the music")
+        if us.get('harsh_max', 0) > med('harsh_max') + 1: gaps.append(f"harsh hit at {us['harsh_at']} s: 2-6 kHz jumps {us['harsh_max']} dB over its bed vs {med('harsh_max'):.1f} in the references; tame it (de-ess the bus, lower that cue, soften the bed's snare/crash)")
+        if us.get('harsh_p99', 0) > med('harsh_p99') + 1: gaps.append(f"bright transients p99 {us['harsh_p99']} dB vs {med('harsh_p99'):.1f}: the whole mix is spiky up top, tiring on headphones")
+        if us.get('peak', -99) > -1: gaps.append(f"true peak {us['peak']} dBTP: keep it at or under -1")
     L += ['', '## Gaps against the references', ''] + ([f'- {g}' for g in gaps] or ['- none measured; now judge the sheet: would a stranger put OURS in the same league as each reference, beat by beat?'])
     L += ['', '## How to read the sheet', '',
           'Look along each row: is OURS showing a real product surface as large, as lit and as composed as the reference at the',

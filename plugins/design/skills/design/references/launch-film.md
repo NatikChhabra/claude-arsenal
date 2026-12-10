@@ -95,12 +95,17 @@ chromatic aberration on text, glitch transitions as decoration, particles with n
   ticks louder than the hit = remix.
 - Mix: `loudnorm` to -14 LUFS (social) or -16 (YouTube), true peak -1.5 dBTP; check the encoded file again.
 
-### Sound numbers that matter (measured Dec 2026, `ref_compare.py` rows `onsets_min`, `sfx_lift`)
+### Sound numbers that matter (measured Dec 2026, `ref_compare.py` rows `onsets_min`, `sfx_lift`, `harsh_*`)
 
 - Teamble 41 sound events a minute, iBanPay 70, both sitting +3 to +4 dB over the bed (p90 about +8). A cut the
   owner called "too loud, bad SFX" ran 168 a minute at +7 dB (p90 +14): every keystroke, line and card had a sound.
 - iBanPay's events lock to the music's 100 BPM grid. Put cues on the beat grid of the bed, not on every UI change.
 - Reference cues are airy (spectral centroid 2-2.7 kHz); stacked sub hits and booms read as trailer stock.
+- Harshness (rows `harsh_max`, `harsh_p99`, `harsh_at`): how far the 2-6 kHz band jumps over its own 1 s running
+  median. iBanPay +11.5 max / +7.8 p99, Teamble +10.9 / +7.8. A cut that passed loudness and onsets still gave the
+  owner a headache on studio headphones: one bed snare/crash at +12.4, p99 +10.3. Fix order: lower that cue or the
+  bed's snare/crash, then a gentle 2-6 kHz bus limiter (about 0.5 dB over its slow envelope). Gate flags above the
+  reference median +1, and any true peak over -1 dBTP. Listen to `harsh_at` on headphones before anyone else does.
 
 ### Story tropes that read as AI (owner, Dec 2026)
 

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- design (10 Dec 2026): `ref_compare.py` measures harsh transients (2-6 kHz jump over a 1 s running median, max,
+  p99 and where) and flags them against the references, plus any true peak over -1 dBTP. A film that passed every
+  other sound row gave the owner a headache on studio headphones; launch-film.md has the numbers and the fix order.
 - design (10 Dec 2026): new `references/first-impression.md` from a pre-launch site and film round: blind 5-second
   first-impression test plus a dead-startup audit, a micro-detail checklist (favicon, title, selection, focus, tabular
   figures, quotes, widows, autofill, states, print, 404, confirmation email, OG, alt), a real-speed scroll recording and
