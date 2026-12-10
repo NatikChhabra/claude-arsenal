@@ -302,7 +302,7 @@ Nothing is "done" until every line below passed on the final build. An unanswere
 - Removing something never gets refilled with an ornament. A section that looks empty gets a bigger main element or gets cut.
 - Fix at the narrowest correct level: missing token → add token; one-off implementation → replace with the system's component; conceptual mismatch → rethink the block; local defect → local fix.
 - Per round: fix the top 3 problems, batched per look (not a screenshot per tweak), then re-run the gate.
-- No fixed round cap: keep iterating while the score rises. Stop when every row clears the ship bar and no stranger-visible problem remains.
+- Review cap (`first-impression.md` §6): one top-model review plus one fresh blind review, then ship; more review passes only for a named failed row. Checker-driven fixing has no fixed round cap: keep iterating while the score rises. Stop when every row clears the ship bar and no stranger-visible problem remains.
 - Stop and report on oscillation (a fix brings back an earlier defect) or plateau (score unchanged across a round); ask for input instead of looping.
 - Ship bar: every scored row ≥8.5 with 0 FAIL, plus a fresh blind review (§10); Operate also Nielsen ≥28/40 with no open P0/P1. Stopped below the bar on a plateau: report the score as found and the reason, never rounded up, and never call it shippable.
 

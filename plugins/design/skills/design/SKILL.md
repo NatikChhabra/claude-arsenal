@@ -90,7 +90,7 @@ Full catalogue: `tells.md` (Video tells: `video.md`, `edit.md`).
 
 Every scored row ≥8.5 (8.5 = meets the published spec or the pro reference; `process.md` §10), 0 FAIL, plus a fresh blind review by a reviewer with no build context. Iterate while the score rises; stop on plateau or oscillation and report the score as found, never rounded up.
 
-Films and demos never ship on a score. Model reviewers rated four demos 7-10 that the owner rated 0-2: the checkers prove the absence of mistakes, not the presence of craft. A film ships only after `ref_compare.py` puts it beside 2-3 references and the previous cut, every measured gap is fixed, and it visibly beats the old cut on every row of the sheet (`launch-film.md` 7). Sites built with the taste kit also need its `gate.mjs` at `GATE: PASS`.
+Films and demos never ship on a score. Model reviewers rated four demos 7-10 that the owner rated 0-2: the checkers prove the absence of mistakes, not the presence of craft. A film ships only after `ref_compare.py` puts it beside 2-3 references and the previous cut, every measured gap is fixed, and it visibly beats the old cut on every row of the sheet (`launch-film.md` 7). Sites built with the taste kit also need its `gate.mjs` at `GATE: PASS` and the `first-impression.md` gates (blind 5-second test, micro-details, real-speed scroll, 6x CPU perf). Review cap: one top-model review plus one fresh blind review, then ship.
 
 ## References (read the ones the task touches)
 
@@ -108,6 +108,7 @@ Films and demos never ship on a score. Model reviewers rated four demos 7-10 tha
 | `references/experience.md` | games and game UI, rewards, juice, celebrations, XP and streaks, 3D, canvas, read-at-distance |
 | `references/video.md` | Video mode: thumbnails, Shorts/Reel covers, single and album covers, captions and overlays, composites, feed tests, blind readers |
 | `references/edit.md` | Video mode: motion for video, camera, sound feel, music levels, film look, video QC |
+| `references/first-impression.md` | before shipping any site, waitlist, app shell or hero: blind 5-second test, dead-startup audit, micro-detail checklist, real-speed scroll and throttled perf gate, waitlist-vs-login form, logo rule, review cap |
 | `references/launch-film.md` | Film mode: why our demos failed, the bar, 3D UI planes in HTML, VFX, sound design, the side-by-side reference gate |
 | `references/launch-refs.md` | the reference library: 12 launch films and the dev-tool sites to beat, with what to take from each |
 | `references/copy-tells-upstream.md` | taste-skill's catalogue of model-written copy tells (MIT), counted by `tools/taste/copy-lint.mjs` |
