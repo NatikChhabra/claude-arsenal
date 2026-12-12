@@ -30,6 +30,15 @@ voice, film loudness) live in the design skill, references/edit.md §4 and §7: 
   and all width from sends (plate reverb, dark dotted delay). A slow downward expander under -50 dBFS kept the hiss
   in a silent bar 43 dB under the music. The limiter flagged swing at -14 LUFS; -14.5 (and -15 for the wetter
   version) passed with no other change.
+  The owner still said it didn't sound good: the one-bus mix fixed tone, not pitch. What fixed it: split with Demucs
+  (`htdemucs_ft --two-stems=vocals`, 100 s on 4 CPU cores for 70 s), measure the guitar's own tuning
+  (`librosa.estimate_tuning`, it was 29 cents sharp) and tune the voice to THAT grid, not to A440. Tuning: Praat
+  PSOLA through parselmouth (Manipulation, replace pitch tier, overlap-add), snapping a 90 ms median of each voiced
+  run to the nearest semitone at 85% strength and adding the correction on top of the raw contour, so vibrato and
+  slides stay. Measured on the output: note error median 25.5 -> 8.4 cents. Snap chromatically when the key is
+  unclear (a wrong scale moves notes to the wrong pitch). Then mix the stems apart: vocal 5-7 dB over the guitar
+  RMS (12 dB buried the guitar), ADT doubles from the tuned take (+-8 cents, 21/29 ms) only in the big section, and
+  mute every send through a silent bar so reverb and delay tails don't fill it.
 
 1. Static balance with faders only, vocal first: the lead sits on top, the guitar right under it (his instrument is
    central), drums and bass glued under both.
