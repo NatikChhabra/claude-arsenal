@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- music-studio (12 Dec 2026): mix-master notes how to mix a one-mic voice-and-guitar take as one bus (no
+  pitch fixes, the EQ that worked, sends for width, expander for gaps, limiter target that passed).
 - design (10 Dec 2026): `ref_compare.py` measures harsh transients (2-6 kHz jump over a 1 s running median, max,
   p99 and where) and flags them against the references, plus any true peak over -1 dBTP. A film that passed every
   other sound row gave the owner a headache on studio headphones; launch-film.md has the numbers and the fix order.

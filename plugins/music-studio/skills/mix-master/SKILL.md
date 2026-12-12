@@ -23,6 +23,14 @@ voice, film loudness) live in the design skill, references/edit.md §4 and §7: 
   better to the ear, so unmatched A/B is meaningless).
 
 ## 2. Mix (in order; save a version after each)
+- One-mic takes (voice and guitar together on a phone or laptop mic, both channels identical): there are no stems,
+  so mix it as one bus. No pitch or timing correction: any shift moves the guitar with the voice and is audible.
+  What worked on a 70 s cover (Dec 2026, raw -28 LUFS, 2-8 kHz 15-23 dB under the mids): high-pass 85 Hz, cuts at
+  180/320/650 Hz, +2.5 dB at 3.2 kHz, +3 dB shelf at 9 kHz, a 5-9.5 kHz band-only de-esser, two gentle compressors,
+  and all width from sends (plate reverb, dark dotted delay). A slow downward expander under -50 dBFS kept the hiss
+  in a silent bar 43 dB under the music. The limiter flagged swing at -14 LUFS; -14.5 (and -15 for the wetter
+  version) passed with no other change.
+
 1. Static balance with faders only, vocal first: the lead sits on top, the guitar right under it (his instrument is
    central), drums and bass glued under both.
 2. On the owner's guitar: corrective moves only (song-cycle, "The tone is his"). Anything that changes its character
