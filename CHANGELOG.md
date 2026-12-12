@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- music-studio (12 Dec 2026): owner rejected the tuned one-mic cover ("does not sound like me"): never pitch-correct
+  his voice; tone work stays light.
 - music-studio (12 Dec 2026): mix-master adds the split, tune-to-the-guitar and stem remix route for one-mic
   voice and guitar takes (Demucs + Praat PSOLA, measured 25.5 -> 8.4 cents).
 - music-studio (12 Dec 2026): mix-master notes how to mix a one-mic voice-and-guitar take as one bus (no
