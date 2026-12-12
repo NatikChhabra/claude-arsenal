@@ -39,6 +39,12 @@ voice, film loudness) live in the design skill, references/edit.md §4 and §7: 
   unclear (a wrong scale moves notes to the wrong pitch). Then mix the stems apart: vocal 5-7 dB over the guitar
   RMS (12 dB buried the guitar), ADT doubles from the tuned take (+-8 cents, 21/29 ms) only in the big section, and
   mute every send through a silent bar so reverb and delay tails don't fill it.
+  **Owner verdict (12 Dec 2026): rejected.** "It does not sound like me": the tuned voice and the heavy stem
+  processing took away what made it his. Rule from then on: never pitch-correct or retime his voice, even when he
+  says "change anything". Tone work only (EQ, compression, de-ess, space): light by default, more only when the
+  situation calls for it (his words: "light and heavy depends on situation"), always at a strength where a
+  before/after still sounds like the same person in the same room. Keep the split and tuning notes above only as
+  a record of what was tried; do not use them on his vocals.
 
 1. Static balance with faders only, vocal first: the lead sits on top, the guitar right under it (his instrument is
    central), drums and bass glued under both.
