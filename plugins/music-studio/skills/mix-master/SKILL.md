@@ -41,7 +41,8 @@ voice, film loudness) live in the design skill, references/edit.md §4 and §7: 
   mute every send through a silent bar so reverb and delay tails don't fill it.
   **Owner verdict (12 Dec 2026): rejected.** "It does not sound like me": the tuned voice and the heavy stem
   processing took away what made it his. Rule from then on: never pitch-correct or retime his voice, even when he
-  says "change anything". Tone work only (EQ, gentle compression, de-ess, light space), at a strength where a
+  says "change anything". Tone work only (EQ, compression, de-ess, space): light by default, more only when the
+  situation calls for it (his words: "light and heavy depends on situation"), always at a strength where a
   before/after still sounds like the same person in the same room. Keep the split and tuning notes above only as
   a record of what was tried; do not use them on his vocals.
 
