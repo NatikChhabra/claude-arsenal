@@ -36,3 +36,19 @@ Lessons from the owner (20 Dec 2026):
   or ask for that song), with talked verses one line per 2 bars. His own hook words stay in even if a blind reader
   calls them generic; mark every line Claude typed as a suggestion until he keeps it.
 - No barre chords on the part he plays most; the groove uses two-finger open shapes (Em7, A7).
+
+Lessons from the finished phonk ("Quiet Money", 20 Dec 2026):
+- **Payoff in the first 3 seconds.** A 2-bar riff intro, then the kick. A version that made listeners wait for the
+  drop was called generic. Build inside the first drop instead: kick, bass and riff for 4 bars, then slap and hats.
+- **A non-shouter's hook sits on one note.** He sings low but struggles with constant note changes: the hook stays
+  on one note with one step up and one step down at the end (three close notes). Give a plucked "voice notes" track
+  at a slow and a full tempo, so he copies the notes instead of reading them.
+- **Tie the hook to a body hit.** "Knock twice" lands on the fist kicks on 1 and 2, so the words and the beat are
+  one move the listener can copy. A blind judge scored it 8.3 against 5.5 for a hook of stock struggle phrases.
+- **Signature fills once per section.** A rasgueado every 4th bar at 140 BPM (every 7 s) turns into wallpaper; on
+  the last bar of each section it marks the change.
+- **Solo at most a quarter of the song**, with the main riff back under its peak, so the track keeps its identity.
+- **Titles:** two-word phrases with a loose rhyme in the hook landed; literal lines, numbers as concepts, and
+  "X in a Y" shapes that echo a reference were rejected as AI-sounding or a copy.
+- **Outside reviews:** a second model family (Codex on the owner's PC) caught the arrangement issues the same-family
+  judges missed. Use it before calling a song final.
