@@ -11,6 +11,7 @@ description: >-
 status: beta (used on a real single, Nov 2026: energy map, different lead-ins to each chorus, the stitched-backing and sample-library stopgaps)
 
 DAWs, MCP servers and stem tools with their real abilities: [references/daw-and-stems.md](references/daw-and-stems.md).
+Genres normally made on a machine (phonk, jumpstyle), played from one guitar: [references/guitar-genres.md](references/guitar-genres.md).
 
 ## 1. Energy map before any sound
 From SONG.md's form and the beat map, write one row per section: energy 1-10, what enters, what leaves, the one new
