@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- music-studio (20 Dec 2026): produce-arrange gains `references/guitar-genres.md`: phonk and jumpstyle from one guitar
+  (fist kick, slap, nail hats, off-beat thumb bass, pick-position wah), sourced tempos and lengths, and the owner's
+  lessons (a flat 2nd read as Middle Eastern, ask for references first, low chant hooks for a non-singer).
 - music-studio (12 Dec 2026): owner rejected the tuned one-mic cover ("does not sound like me"): never pitch-correct
   his voice; tone work stays light.
 - music-studio (12 Dec 2026): mix-master adds the split, tune-to-the-guitar and stem remix route for one-mic
