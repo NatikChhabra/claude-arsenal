@@ -37,7 +37,7 @@ Lessons from the owner (20 Dec 2026):
   calls them generic; mark every line Claude typed as a suggestion until he keeps it.
 - No barre chords on the part he plays most; the groove uses two-finger open shapes (Em7, A7).
 
-Lessons from the finished phonk ("Quiet Money", 20 Dec 2026):
+Lessons from the phonk writing stage ("Quiet Money", 20 Dec 2026; the song was later scrapped, see below):
 - **Payoff in the first 3 seconds.** A 2-bar riff intro, then the kick. A version that made listeners wait for the
   drop was called generic. Build inside the first drop instead: kick, bass and riff for 4 bars, then slap and hats.
 - **A non-shouter's hook sits on one note.** He sings low but struggles with constant note changes: the hook stays
@@ -52,3 +52,27 @@ Lessons from the finished phonk ("Quiet Money", 20 Dec 2026):
   "X in a Y" shapes that echo a reference were rejected as AI-sounding or a copy.
 - **Outside reviews:** a second model family (Codex on the owner's PC) caught the arrangement issues the same-family
   judges missed. Use it before calling a song final.
+
+Why the build of "Quiet Money" failed (20 Dec 2026, scrapped after 9 full versions and 6 clips). Read before building
+any beat-driven track around the owner's takes:
+- **Never build blind.** Eight full versions went out judged only by numbers and an audio model. The owner heard faults
+  in seconds that no check caught: a fumbled bar, a held wrong note, harsh distortion. Send a 20-second clip of the
+  core (his riff, drums, bass) first, get a yes, then grow it in short clips. Never send a full song he has not
+  approved piece by piece.
+- **The audio judge is not an ear.** Gemini flash scores swung 2 to 9 on the same mix, gave timestamps past the end of
+  the song and called a real guitar MIDI. Only same-prompt A/B in both orders was stable. Use it for A/B only.
+- **Synthesized instruments sound like a video game.** Hand-made sine 808s, cowbell leads and supersaws were rejected
+  at once. Use real recorded one-shots (a royalty-free 808 pack) and list them.
+- **Do not stretch his takes more than a few percent.** Slow takes sped up 1.3x, or rebuilt note by note, were heard as
+  a MIDI or bell synth. If he cannot play at the song tempo, set the song tempo to his (a 5-8% whole-take speed-up
+  stayed clean) and make the drums follow his tracked, smoothed beats.
+- **Denoise first, then never add treble a PC-jack pickup does not have.** His takes had nothing above about 2 kHz
+  except hiss (playing only 2 dB over the noise). EQ boosts and exciters there read as hollow and harsh. Profile the
+  noise from a silent stretch (noisereduce, stationary) before any processing.
+- **No saturation and no hard limiting on his guitar.** His pick attacks sit about 4 dB over the rest; driving them into
+  a master limiter (5-10 dB of gain reduction) sounded "like screaming into a mic". Use a fast smooth compressor
+  on the guitar first and keep the limiter under 3-4 dB, even if the master ends near -13 LUFS.
+- **Pick only his clean bars.** Score each beat against the same riff position one and two loops away (chroma) and
+  keep the best run; his first bars were a fumble that went out twice.
+- **Layers come from his playing.** What he liked best was his own guitar pitched an octave down and up, with the 808
+  following his tracked notes at his tuning. Sample-pack vocal chops and pads read as "random background noise".

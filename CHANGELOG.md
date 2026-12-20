@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- music-studio produce-arrange: guitar-genres.md records why the phonk build was scrapped (blind full versions, noisy audio judge, synth sounds, big stretches, boosting hiss, limiter squash, fumbled bars) and what worked (20 s clips, denoise first, drums on his beats, octave layers from his guitar).
 - music-studio produce-arrange: guitar-genres.md gains lessons from the finished phonk (3-second payoff, one-note hook for a non-shouter, hook tied to a body hit, fills once per section, solo share, titles, outside reviews).
 
 - music-studio (20 Dec 2026): mix-master: the owner now allows natural pitch correction (only clearly off notes, partial
