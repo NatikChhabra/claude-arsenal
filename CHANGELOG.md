@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- music-studio produce-arrange: guitar-genres.md gains lessons from the finished phonk (3-second payoff, one-note hook for a non-shouter, hook tied to a body hit, fills once per section, solo share, titles, outside reviews).
 
 - music-studio (20 Dec 2026): mix-master: the owner now allows natural pitch correction (only clearly off notes, partial
   strength, slow glide, never snapped or retimed, before/after with the raw take winning by default).
