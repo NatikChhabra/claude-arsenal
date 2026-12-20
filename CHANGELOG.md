@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- music-studio (20 Dec 2026): mix-master: the owner now allows natural pitch correction (only clearly off notes, partial
+  strength, slow glide, never snapped or retimed, before/after with the raw take winning by default).
 - music-studio (20 Dec 2026): produce-arrange gains `references/guitar-genres.md`: phonk and jumpstyle from one guitar
   (fist kick, slap, nail hats, off-beat thumb bass, pick-position wah), sourced tempos and lengths, and the owner's
   lessons (a flat 2nd read as Middle Eastern, ask for references first, low chant hooks for a non-singer).
