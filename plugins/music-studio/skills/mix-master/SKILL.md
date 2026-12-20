@@ -45,6 +45,12 @@ voice, film loudness) live in the design skill, references/edit.md §4 and §7: 
   situation calls for it (his words: "light and heavy depends on situation"), always at a strength where a
   before/after still sounds like the same person in the same room. Keep the split and tuning notes above only as
   a record of what was tried; do not use them on his vocals.
+  **Update (owner, 20 Dec 2026):** "You can correct my pitch, but it should sound good", not robotic like the 12 Dec
+  try. So pitch correction is allowed again only as a natural touch: fix only notes that are clearly off (over about
+  40 cents) toward the song's pitch, at partial strength with a slow glide so vibrato, slides and breaks stay, never
+  snapping every note to the grid (that is what sounded robotic), never retiming. Always a level-matched before
+  and after; the untouched take wins unless he picks the corrected one. Better still, write the vocal so it needs
+  none: shouted tags and low talked lines on one note carry hype without depending on pitch.
 
 1. Static balance with faders only, vocal first: the lead sits on top, the guitar right under it (his instrument is
    central), drums and bass glued under both.
