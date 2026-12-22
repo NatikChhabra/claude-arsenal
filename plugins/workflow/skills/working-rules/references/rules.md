@@ -191,7 +191,20 @@ research, review pass or variant is skipped to save usage. Savings come only fro
   (5 min for a helper, 1 h for a main session) re-writes the whole context: helpers waiting 6-12 min re-wrote ~190k each
   time, 21.5% of one thread's usage. Write the hand-off before a wait that can pass 1 h.
   The video-edit plugin's `scripts/job.py` runs a command detached with a status file any later session can read.
-- **U4. Effort and helpers.** Effort high on anything that touches the content, medium for bookkeeping. Subagents only
+- **U4. Models, effort and helpers.** (Checked 22 Dec 2026 against the Opus 5.6 docs.)
+  Models: `opus` (Opus 5.6) for code, sound, design and reviews; `sonnet` (Sonnet 5.6) for routine work with a clear
+  spec; `haiku` (Haiku 5.5) for labels and bulk sorting; `fable` only for the few creative or judgment calls that matter
+  most. Use the aliases in scripts, so the next release arrives by itself; pin a full ID only when a run must repeat
+  exactly. Opus 5.6 and Sonnet 5.6 need Claude Code 2.1.354 or later. A subagent inherits the session's model, so set
+  `model` when its job is routine.
+  Effort: both 5.6 models default to `medium`, so "high" only happens when it is set (`/effort high`, `--effort high`, or
+  `effort:` in a skill's or subagent's frontmatter). High on anything that touches the content, medium for bookkeeping. A
+  level is not the same amount of thinking as on 5.5: compare on a real task before you move a default up or down.
+  Rule files: 5.6 takes style rules literally. Never write "drop grammar to save words" into a CLAUDE.md, memory or
+  skill, and keep prompts that already work.
+  Safety stops: security work can be declined; Claude Code then answers on an older model by itself. Never reword a task
+  to get past a stop.
+  Helpers: subagents only
   when they add quality, never to repeat work; a helper's brief names its files and asks for the result in a file + a
   short answer. At most 4 helpers at once (a 13-helper fan-out was the costliest session of a day). Orchestrators read
   no images; helpers read sheets of <= 12 tiles at <= 1536 px, and return past ~20 images.

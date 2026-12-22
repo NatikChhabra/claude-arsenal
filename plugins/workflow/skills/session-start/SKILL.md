@@ -21,7 +21,8 @@ status: beta
    the skill or command that clears it. Re-run it by hand if it didn't show. On a cloud clone, run its offline mode.
 6. **Pick the skill** for the task (CLAUDE.md "Skills"). No skill fits a repeatable procedure: write one as part of
    the task (working-rules 15).
-7. **Effort:** high on anything that touches the content; medium on bookkeeping.
+7. **Effort:** set it, because Opus 5.6 and Sonnet 5.6 start at medium: `/effort high` for anything that touches the
+   content; medium on bookkeeping.
 8. **Rules:** load skill `working-rules` if it is not already in context.
 
 End with skill `session-end`.
