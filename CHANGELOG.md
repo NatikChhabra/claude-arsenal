@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- workflow (22 Dec 2026): working-rules U4 and session-start updated for Opus 5.6 and Sonnet 5.6: which model for which
+  job, aliases instead of pinned names, effort set explicitly (the new default is medium), minimum Claude Code version,
+  no "drop grammar" style rules. Everything else was checked against the 5.6 guide and stays as it was.
 - music-studio produce-arrange: guitar-genres.md records why the phonk build was scrapped (blind full versions, noisy audio judge, synth sounds, big stretches, boosting hiss, limiter squash, fumbled bars) and what worked (20 s clips, denoise first, drums on his beats, octave layers from his guitar).
 - music-studio produce-arrange: guitar-genres.md gains lessons from the finished phonk (3-second payoff, one-note hook for a non-shouter, hook tied to a body hit, fills once per section, solo share, titles, outside reviews).
 

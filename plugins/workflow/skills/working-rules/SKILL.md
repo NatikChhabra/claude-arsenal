@@ -72,7 +72,9 @@ Load at the start of every session. The full rule set, with why and how to apply
   start (helpers +120k), due at +200k even unattended. The `context_guard` hook says when.
 - **U2** Read what the task needs, once: CLAUDE.md + the hand-off + the files it names; big files by window (grep, then offset).
 - **U3** Long jobs run detached (e.g. video-edit plugin `scripts/job.py`); read the log tail when they end. Never poll, never re-run a passing job.
-- **U4** Effort high on content, medium on bookkeeping. At most 4 helpers at once; a helper returns a file + a short
+- **U4** Set effort explicitly: Opus 5.6 and Sonnet 5.6 fall back to medium. High on content, medium on bookkeeping. Models:
+  Opus by default, Sonnet for routine work with a clear spec, Haiku for labels and bulk, Fable only for the few calls that
+  matter most (references/rules.md U4). At most 4 helpers at once; a helper returns a file + a short
   answer; images in sheets of <= 12 tiles, <= 1536 px, at most ~20 per helper.
 - **U5** Usage low: finish the step, write the hand-off, stop. Never a rushed run or a skipped check.
 
