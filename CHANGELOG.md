@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- registry (23 Dec 2026): new section on agent setup, skills, memory and handover: nine outside projects and papers read,
+  none installed, each with the idea worth borrowing and a recheck date.
 - workflow (22 Dec 2026): working-rules U4 and session-start updated for Opus 5.6 and Sonnet 5.6: which model for which
   job, aliases instead of pinned names, effort set explicitly (the new default is medium), minimum Claude Code version,
   no "drop grammar" style rules. Everything else was checked against the 5.6 guide and stays as it was.
