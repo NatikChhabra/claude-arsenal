@@ -98,6 +98,20 @@ anything here (video-edit README, "The full engine").
 | jonathimer/devmarketing-skills | 35 developer-marketing skills: Hacker News, Reddit, open-source marketing, GitHub presence, changelogs, directory listings | MIT | Claude Code | TRIAL (read its HN and Reddit skills before a dev-tool launch post; marketing-studio voice rules win) | 2027-03-10 | github.com/jonathimer/devmarketing-skills |
 | karpathy (autoresearch, llm-council) | autoresearch `program.md`: fixed evaluator, baseline first, branch and log per run, simplicity gate; llm-council: several models then a synthesis | MIT | Python, GPU | ADOPT the rules (working-rules 7c, research-claims 7); SKIP llm-council (paid APIs). The popular "karpathy CLAUDE.md" packs are third-party, row above | 2027-03-10 | github.com/karpathy/autoresearch |
 
+## Agent setup, skills, memory and handover (read 23 Dec 2026)
+Papers and repo pages read as summaries; no code read or run. Figures are the authors' own unless the row says otherwise.
+| name | what it does for us | licence | runs on | verdict | recheck | source |
+|---|---|---|---|---|---|---|
+| harness2 (google-research) | tries edited setups (prompt, skills, tools) on a task, combines what worked, keeps lessons; about four runs a step by our count | Apache-2.0 | Linux, Python 3.12 | WATCH (borrow the method: compare setups offline on our own jobs; Codex runs with its sandbox off) | 2027-03-23 | arXiv 2610.14224 |
+| HarnessPro | same idea, but keeps a cheap, a balanced and a best setup, tested on held-out tasks | not found | Codex, Claude Code | WATCH (store cost next to quality for every recipe) | 2027-03-23 | arXiv 2610.26770 |
+| TellOnce v1.8.5 | turns a correction into a rule plus a check before delivery; rules followed 55% in the prompt, 70% with checks (simulated users) | MIT | Claude Code, Codex, Copilot; Windows | WATCH (borrow: write a check for each rule that allows one; by default it sends every user turn to the model) | 2027-03-23 | github.com/YujunZhou/tellonce, arXiv 2606.13174 |
+| Skills in realistic settings (paper) | hand-picked skills took Opus 4.6 from 35% to 51%, searched ones 38 to 40%; loosely matched skills put two weaker models below using none | paper CC BY 4.0 | - | WATCH (keep a small tested set; never bulk-install) | 2027-03-23 | arXiv 2604.04323 |
+| SkillSpector (NVIDIA) | scans a third-party skill before install; `--no-llm` is static only | Apache-2.0 | Python; Windows policies on unsigned modules can block it | WATCH (flags, never approves: an outside test found 16 of 20 static flags wrong on one honest skill) | 2027-03-23 | github.com/NVIDIA/skillspector |
+| SuperScout | a 7B model scouts the repo and writes a handoff note for a cheaper fixer; matched Opus 4.6 at about a fifth of the cost, and its router added nothing | Apache-2.0 code | Docker, vLLM | WATCH (borrow the scouted note, skip the router) | 2027-03-23 | arXiv 2608.04804 |
+| cli-continues | reads 16 agents' session files and hands one to another tool; passes about 10 recent messages by default, up to 50 on full | MIT | Node | WATCH (a partial handover; reference for session formats) | 2027-03-23 | github.com/yigitkonur/cli-continues |
+| A2UI 1.0 | agent sends layout as data, the app draws only components it registered; no agent code runs | Apache-2.0 | React, Lit, Angular, Flutter | WATCH (try when an app needs agent-built screens) | 2027-03-23 | github.com/a2ui-project/a2ui |
+| LLM-as-a-Verifier | scores several attempts and picks the best; best of five 78.7% to 88.0% | MIT | a model server that returns token probabilities | WATCH (five runs a job, so only for big ones) | 2027-03-23 | github.com/llm-as-a-verifier/llm-as-a-verifier |
+
 ## Arsenal plumbing
 | name | what it does for us | licence | runs on | verdict | recheck | source |
 |---|---|---|---|---|---|---|
