@@ -142,7 +142,8 @@ Each skill carries `status: draft` (outline, untested), `beta` (used on real wor
 
 | Path | What it does |
 |---|---|
-| [workflow/hooks/secret_guard.py](plugins/workflow/hooks/secret_guard.py) | PreToolUse: blocks secrets in git, deletes git can't undo, work-losing git commands, downloads piped into a shell |
+| [workflow/hooks/secret_guard.py](plugins/workflow/hooks/secret_guard.py) | PreToolUse: blocks secrets in git, deletes git can't undo, work-losing git commands, downloads piped into a shell, commands that open a window on Windows, and what the user lists |
+| [workflow/hooks/reply_guard.py](plugins/workflow/hooks/reply_guard.py) | Stop: sends a reply with dashes or banned wording back once |
 | [workflow/hooks/context_guard.py](plugins/workflow/hooks/context_guard.py) | PostToolUse: says when to hand off at measured context sizes; never blocks |
 | [workflow/scripts/redact.py](plugins/workflow/scripts/redact.py) | First-pass secrets scan for text about to be shared: typed placeholders, findings without values, a self-check pass |
 | [workflow/scripts/skill_lint.py](plugins/workflow/scripts/skill_lint.py) | Lints every SKILL.md: frontmatter, links, dashes, size, supply-chain and injection tells |

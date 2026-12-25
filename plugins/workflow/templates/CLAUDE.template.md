@@ -6,6 +6,7 @@ plus a row here. A note alone is not a fix (working-rules 14).
 | Rule (their dates) | Enforced by |
 |---|---|
 | Secrets never reach git; no delete git can't undo | hook `secret_guard` (workflow plugin) |
+| No window pops up on Windows; no banned wording or dashes in replies | hooks `secret_guard`, `reply_guard` (workflow plugin) |
 | Hand off before the context gets expensive | hook `context_guard` (workflow plugin) |
 | <rule> (<date>, <date>) | <hook / script gate / skill step; "no code yet" when only a skill holds it> |
 

@@ -62,9 +62,12 @@ Load at the start of every session. The full rule set, with why and how to apply
     against the project's rubric and iterate; a ship score also needs a FRESH blind reviewer, never your own read.
 19. **Write it down at once.** A new preference or decision goes into its file the moment it is said, in their words
     with the time. Never make them repeat; grep old messages before asking.
+   **19b. The always-loaded file stays short** (rules file, memory index): only what is true now, plus pointers. A new
+   fact replaces the line it makes wrong; dated history goes to a topic file. A rule a hook enforces keeps one sentence.
 20. **Verbatim relays.** Passing their words on: quote verbatim, then a clear rewrite. Vague: ask first, then relay.
 21. **Bring ideas.** End sessions with grounded pitches (data + evidence). A clear big win may start unasked.
-22. **Plain human tone.** Precise facts, direct words, no stiff hedging, no stock phrasing, no em or en dashes.
+22. **Plain human tone.** Precise facts, direct words, no stiff hedging, no stock phrasing, no em or en dashes (the `reply_guard`
+    hook sends a slip back once).
 23. **Research claims are tagged** CONFIRMED / INFERRED / DEBUNKED (skill `research-claims`).
 
 ## Usage (measured, details in references/rules.md "Usage")

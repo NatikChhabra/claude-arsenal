@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- workflow (26 Dec 2026): the most repeated PC and wording rules are now code, after Anthropic's "Rethinking Claude Code
+  best practices" (claude.dev, 16 Dec 2026: a rule that must hold belongs in a hook, not a prompt). `secret_guard` blocks
+  commands that open a window on Windows and takes opt-in lists (drives kept free, blocked commands, repos without AI
+  co-author lines); new `reply_guard` Stop hook sends banned wording back once. Settings can live in `~/.claude/workflow.json`
+  for every project, and a cloned repo cannot switch them off. working-rules 19b: keep the always-loaded file short.
+  Self-test 48 to 125 checks.
 - registry (23 Dec 2026): new section on agent setup, skills, memory and handover: nine outside projects and papers read,
   none installed, each with the idea worth borrowing and a recheck date.
 - workflow (22 Dec 2026): working-rules U4 and session-start updated for Opus 5.6 and Sonnet 5.6: which model for which
