@@ -1,6 +1,6 @@
 # workflow
 
-How the creator wants Claude to work, packaged so any project can switch it on: the working rules as skills, two
+How the creator wants Claude to work, packaged so any project can switch it on: the working rules as skills, three
 hooks that enforce the rules that kept slipping, a CLAUDE.md template, and a small kit for offloading bulk drafting to
 a local LLM. Every rule here came from a real miss on a real project; most were said more than once before they became
 code.
@@ -21,9 +21,10 @@ code.
 | `skills/diff-review/` | One-pass review before merge: gate integrity (removed tests, raised thresholds, swallowed errors), spec and standards kept apart, breaking flags and exit codes, the one fact the change is safe because of proven by running code, findings without a repro dropped |
 | `skills/cli-design/` | 14-point CLI checklist: flags for every input, help with real examples, errors that say the fix, exit codes as a contract, stdout vs stderr, `--json`, NO_COLOR, dry-run, idempotent re-runs, temp-then-rename writes, parse once at the edge, no secrets in argv |
 | `skills/oss-release-gate/` | First public release of an open-source CLI or library (Go first): secrets in history, counted tests and zero-run checks, linters and govulncheck in CI, hardened workflow file, GoReleaser with checksums, SBOM and signatures, docs that match the binary, time to first success, the open-sourcing checklist |
-| `hooks/secret_guard.py` | PreToolUse on Bash/PowerShell: blocks git add/commit/push carrying secret files, token-shaped strings or private names; blocks `git clean -x`, recursive deletes through protected paths, git commands that throw away uncommitted or pushed work (`reset --hard`, `checkout --`, `restore`, `clean -f`, `stash clear`, `branch -D`, `push --force` without a lease) and a download piped into a shell |
+| `hooks/secret_guard.py` | PreToolUse on Bash/PowerShell: blocks git add/commit/push carrying secret files, token-shaped strings or private names; blocks `git clean -x`, recursive deletes through protected paths, git commands that throw away uncommitted or pushed work (`reset --hard`, `checkout --`, `restore`, `clean -f`, `stash clear`, `branch -D`, `push --force` without a lease), a download piped into a shell and, on Windows, commands that open a window. Opt-in lists: drives kept free of project folders, blocked commands, repos whose commits carry no AI co-author line |
+| `hooks/reply_guard.py` | Stop: a reply with an em or en dash or banned wording ("you're right", "good catch", "sorry") goes back once to be reworded; the second try always passes. Skips code, quotes, JSON and scripted runs (`claude -p`, SDK) |
 | `hooks/context_guard.py` | PostToolUse: tells the session to hand off at +140k past its work start (helpers +120k), due at +200k; notes cache-expiry rewrites, helper fan-out over 4, helpers past 20 images. Never blocks |
-| `hooks/test_hooks.py` | Feeds both hooks fake JSON on stdin (48 checks) |
+| `hooks/test_hooks.py` | Feeds the three hooks fake JSON on stdin (125 checks) |
 | `templates/CLAUDE.template.md` | A project CLAUDE.md skeleton: repeat-rules table, the one goal, hard rules, skills table, always, improvement loop |
 | `templates/workflow.example.json` | Example per-project config for the hooks and the drift sweep |
 | `scripts/redact.py` | The scan behind pre-report-secrets-scan: secret_guard's key patterns plus report-only shapes (JWT, auth headers, URL passwords, webhooks, private IPs, internal hosts, emails, home-path usernames, high-entropy look-alikes); same value = same placeholder everywhere; rescans its own output. Stdlib, `--check`, `--selftest` |
@@ -49,7 +50,8 @@ The hooks are stdlib-only Python 3.8+ (the self-test needs 3.10+). `hooks.json` 
 Hook commands run through bash (Git Bash on Windows), which expands the variable. If neither works the hook fails as a
 non-blocking error, so the guard is silently off: run the self-test once after install.
 
-### Config (optional): `<project>/.claude/workflow.json`
+### Config (optional): `<project>/.claude/workflow.json`, or `~/.claude/workflow.json` for every project
+Lists from both files add up. A project file can switch a rule on, never off; only the user's own file can loosen one.
 ```json
 {
   "secret_guard": {
@@ -57,8 +59,13 @@ non-blocking error, so the guard is silently off: run the self-test once after i
     "extra_patterns": ["MYCO_[A-Z0-9]{32}"],
     "protected_paths": ["vault", "tools/models"],
     "private_ids_file": "~/.config/<project>/private_ids.json",
-    "private_id_kinds": ["account", "added"]
+    "private_id_kinds": ["account", "added"],
+    "hidden_windows": true,
+    "no_write_drives": ["C:"],
+    "no_ai_trailers": ["my-repo"],
+    "blocked_commands": [{"pattern": "\\bollama\\s+(run|serve)\\b", "why": "local models go through the queue"}]
   },
+  "reply_guard": {"banned": ["per my last message"], "dashes": true},
   "drift_files": ["CLAUDE.md", "NEXT_STEPS.md", ".claude/skills/*/SKILL.md"]
 }
 ```
@@ -66,6 +73,9 @@ non-blocking error, so the guard is silently off: run the self-test once after i
 - `protected_paths`: a recursive delete naming one is blocked (use for junctions and folders git can't restore).
 - `private_ids_file`: a JSON list of strings, or `{"ids": [{"kind": "...", "v": "..."}]}`; keep it OUTSIDE the repo.
   `private_id_kinds` filters by kind; env `WORKFLOW_PRIVATE_IDS` overrides the path. Names are never printed.
+- `hidden_windows` is on by default on Windows only; the other three PC lists are empty until you fill them.
+- Hooks do not run in cloud Project threads that hold more than one repo: keep one plain sentence per rule in the
+  rules file too.
 - `context_guard` takes no config: its thresholds are measured (see its docstring) and kept as they are.
 
 ### Check it works

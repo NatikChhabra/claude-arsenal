@@ -18,11 +18,20 @@ kenryu42/claude-code-safety-net, MIT; no code taken):
     --force-with-lease (a force push with a lease, or to a branch only you use, is the safe form);
   - a download piped into a shell (`curl ... | sh`, `iwr ... | iex`).
   Commit or stash first; the user can run the command themselves (prefix `!`) when it is really meant.
+Also blocks what the owner had to repeat most about the PC (rules that a prompt alone did not hold):
+  - a command that opens a window on Windows: `Start-Process` / `start` without a hidden form, `explorer`, `notepad`,
+    `wt`, `Invoke-Item`. Default on where the hook runs on Windows ("hidden_windows": false in the user's own file turns it off);
+  - `git clone`, `git worktree add` or a new venv landing on a drive listed in "no_write_drives" (default none);
+  - any command matching "blocked_commands" (default none), with the reason you wrote;
+  - an AI co-author or session line in a commit to a repo listed in "no_ai_trailers" (default none).
 Anything else: exit 0, silent. Quoted text (a commit message that mentions `rm -rf X`) never triggers.
 
-Config (optional): <project>/.claude/workflow.json, key "secret_guard":
+Config (optional): <project>/.claude/workflow.json, key "secret_guard". The same file in the user's own ~/.claude (or
+$CLAUDE_CONFIG_DIR) counts for every project. Lists from both add up; a project file can switch a rule on, never off.
   {"secret_files": [...], "extra_patterns": ["regex", ...], "protected_paths": ["vault", "tools/models"],
-   "private_ids_file": "~/.config/<project>/private_ids.json", "private_id_kinds": ["account", "added"]}
+   "private_ids_file": "~/.config/<project>/private_ids.json", "private_id_kinds": ["account", "added"],
+   "hidden_windows": true, "no_write_drives": ["C:"], "no_ai_trailers": ["my-repo"],
+   "blocked_commands": [{"pattern": "\\\\bollama\\\\s+serve\\\\b", "why": "use the queue"}]}
 private_ids_file holds a JSON list of strings, or {"ids": [{"kind": ..., "v": ...}]}; names under 4 chars are ignored.
 Env WORKFLOW_PRIVATE_IDS overrides the file path. The mechanism for the delete guard is adapted from mattpocock/skills
 git-guardrails (MIT). Test: hooks/test_hooks.py.
@@ -51,15 +60,36 @@ LOSES_WORK = [re.compile(r) for r in (   # git flags are case-sensitive: -D lose
 PIPE_SHELL = re.compile(r"\b(curl|wget|iwr|irm|Invoke-WebRequest|Invoke-RestMethod)\b[^|]*\|\s*"
                         r"((sudo\s+)?(ba|z|da)?sh|iex|Invoke-Expression|python3?|node)\b", re.I)
 QUOTED = re.compile(r"'[^']*'|\"[^\"]*\"")
+SHELL_WRAP = re.compile(r"^[\s(]*(?:\$\w+\s*=\s*)?(?:\S*[/\\])?(?:cmd|powershell|pwsh|bash|sh)(?:\.exe)?((?:\s+-(?:ExecutionPolicy|ep|ex|"
+                        r"File|WindowStyle|w|o)\s+\S+|\s+[-/][\w:]+)+)\s+(.+)$", re.I | re.S)
+OPENS_WINDOW = re.compile(r"^[\s(]*(?:\$\w+\s*=\s*)?[(\s]*(Start-Process|saps|start|explorer|notepad|wt|Invoke-Item|ii)(?:\.exe)?(?=\s|$)", re.I)
+CHANGE_DIR = re.compile(r"^\s*(?:cd|chdir|pushd|Set-Location|sl)\s+(?:/d\s+|-(?:Literal)?Path\s+)?(\"[^\"]+\"|'[^']+'|\S+)", re.I)
+HIDDEN = re.compile(r"-WindowStyle\s+[\"']?Hidden|-NoNewWindow|-Wind?\w*\s+Hidden|\s/b(?=\s|$)", re.I)
+MAKES_FOLDER = re.compile(r"\bgit\b.*\bclone\b|\bgit\b.*\bworktree\s+add\b|(?<!\w)-m\s+venv\b|\buv\s+venv\b|\bvirtualenv\b", re.I)
+HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1.*?\n\s*\2\b|@(['\"])\r?\n.*?\n\3@", re.S)
+ON_DRIVE = re.compile(r"(?<![\w:])([A-Za-z]):[\\/]|(?:^|[\s\"'=])/([A-Za-z])/|((?:^|[\s\"'=])~[\\/]|\$HOME\b|"
+                      r"\$env:(?:USERPROFILE|TEMP|TMP|LOCALAPPDATA|APPDATA)\b|%(?:USERPROFILE|TEMP)%)", re.I)
+AI_TRAILER = re.compile(r"co-authored-by:[^\n]*\b(claude|anthropic|codex|openai|copilot)\b|claude-session:|generated with \[?claude", re.I)
 
 
 def config(cwd):
     root = os.environ.get("CLAUDE_PROJECT_DIR") or cwd
-    try:
-        with open(os.path.join(root, ".claude", "workflow.json"), encoding="utf-8") as f:
-            return json.load(f).get("secret_guard") or {}
-    except (OSError, ValueError, AttributeError):
-        return {}
+    home = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude")
+    cfg = {"private_ids": []}
+    for folder, own in ((os.path.join(root, ".claude"), False), (home, True)):
+        try:
+            with open(os.path.join(folder, "workflow.json"), encoding="utf-8") as f:
+                part = json.load(f).get("secret_guard") or {}
+            for k, v in part.items():
+                if isinstance(v, list):
+                    cfg[k] = cfg.get(k, []) + v
+                elif own or v is True:              # a project (maybe a cloned repo) can switch a rule on, never off
+                    cfg[k] = v
+            if part.get("private_ids_file"):        # each file keeps its own kinds filter
+                cfg["private_ids"].append((part["private_ids_file"], part.get("private_id_kinds")))
+        except (OSError, ValueError, AttributeError, TypeError):
+            pass
+    return cfg
 
 
 def path_re(p):
@@ -93,6 +123,80 @@ def loses_work(cmd):
     return ""
 
 
+def commands(cmd, cwd):
+    """[(single command, folder it runs in)]: here-documents dropped, split outside quotes, `cd` followed, and the inner
+    command of `powershell -Command "..."`, `cmd /c`, `bash -c` opened up."""
+    out, cur = [], ""
+    for tok in re.findall(r"'[^']*'|\"[^\"]*\"|.", HEREDOC.sub("", cmd), re.S) + [";"]:
+        if tok not in ";&|\n{}":
+            cur += tok
+            continue
+        if m := CHANGE_DIR.match(cur):
+            to = re.sub(r"^/([A-Za-z])(?=/|$)", r"\1:", m.group(1).strip("'\""))       # Git Bash /e/x is E:/x
+            to = to if re.match(r"[A-Za-z]:", to) else os.path.expanduser(to)
+            cwd = to if re.match(r"[A-Za-z]:|[/\\$%]", to) else cwd.rstrip("/\\") + "/" + to
+        elif m := SHELL_WRAP.match(cur):
+            inner = m.group(2).strip()
+            quoted = len(inner) > 1 and inner[0] == inner[-1] and inner[0] in "'\"" and inner[0] not in inner[1:-1]
+            out += commands(inner[1:-1] if quoted else inner, cwd)
+        elif cur.strip():
+            out.append((cur, cwd))
+        cur = ""
+    return out
+
+
+def bare(part):
+    """The command without its quoted text (a message may mention anything); one quoted word stays ('Hidden')."""
+    return QUOTED.sub(lambda m: m.group(0) if m.group(0)[1:-1].isalnum() else "''", part)
+
+
+def pc_rules(cmd, cwd, cfg):
+    """Why this command breaks one of the owner's PC rules, or ""."""
+    kept_free = {d[:1].upper() for d in cfg.get("no_write_drives") or []}
+    for part, where in commands(cmd, cwd):
+        plain = bare(part)
+        if cfg.get("hidden_windows", os.name == "nt") and OPENS_WINDOW.search(plain) and not HIDDEN.search(plain):
+            return ("this opens a window on the user's screen. Run it hidden: Start-Process ... -WindowStyle Hidden "
+                    "(or -NoNewWindow), or call the program directly")
+        if kept_free and (m := MAKES_FOLDER.search(part)):
+            target = re.sub(r"\d?>{1,2}\s*\S+", "", part[m.start():])
+            drive = ""
+            for d in list(ON_DRIVE.finditer(where + "/"))[:1] + list(ON_DRIVE.finditer(target)):   # the last path is the target
+                drive = (d.group(1) or d.group(2) or "C").upper()       # ~ and TEMP are on C:
+            if drive in kept_free:
+                return f"this puts a project folder on {drive}:, which is kept free of our files. Use another drive"
+        for rule in cfg.get("blocked_commands") or []:
+            try:
+                if re.search(rule["pattern"], plain, re.I):
+                    return rule.get("why") or "the user's own rule blocks this command"
+            except (KeyError, TypeError, re.error):
+                continue
+    return ""
+
+
+def ai_trailer(cmd, cwd, repos):
+    """True when a commit to one of these repos would carry an AI co-author or session line."""
+    for part, where in commands(cmd, cwd) if repos else []:
+        if not re.search(r"\bgit\b.*\bcommit\b", bare(part), re.S):
+            continue
+        if at := re.search(r"\bgit\s+-C\s+(\"[^\"]+\"|'[^']+'|\S+)", part):
+            where = os.path.join(where, at.group(1).strip("'\""))
+        if not os.path.isdir(where):
+            continue
+        names = (git(where, "remote", "-v") + git(where, "rev-parse", "--show-toplevel")).lower()
+        if not any(re.search(r"[/\\]" + re.escape(r.lower()) + r"(\.git)?(?=\s|$)", names) for r in repos):
+            continue
+        text = cmd                                  # the message may sit in a here-document
+        for a, b in re.findall(r"(?:\s-F\s*|\s--file[=\s])(?:[\"']([^\"']+)[\"']|(\S+))", part):
+            try:
+                text += open(os.path.join(where, a or b), encoding="utf-8", errors="replace").read()
+            except OSError:
+                pass
+        if AI_TRAILER.search(text):
+            return True
+    return False
+
+
 def git(cwd, *args):
     r = subprocess.run(["git", *args], cwd=cwd, capture_output=True)
     return r.stdout.decode("utf-8", "replace") if r.returncode == 0 else ""
@@ -105,17 +209,16 @@ def block(msg):
 
 
 def private_names(cfg):
-    path = os.environ.get("WORKFLOW_PRIVATE_IDS") or cfg.get("private_ids_file")
-    if not path:
-        return []
-    kinds = set(cfg.get("private_id_kinds") or [])
-    try:
-        data = json.load(open(os.path.expanduser(path), encoding="utf-8"))
-        items = data.get("ids", []) if isinstance(data, dict) else data
-        vals = [e if isinstance(e, str) else e.get("v", "") for e in items
-                if isinstance(e, str) or not kinds or e.get("kind") in kinds]
-    except (OSError, ValueError, AttributeError, TypeError):
-        return []
+    env = os.environ.get("WORKFLOW_PRIVATE_IDS")
+    vals = []
+    for path, kinds in [(env, cfg.get("private_id_kinds"))] if env else cfg["private_ids"]:
+        try:
+            data = json.load(open(os.path.expanduser(path), encoding="utf-8"))
+            items = data.get("ids", []) if isinstance(data, dict) else data
+            vals += [e if isinstance(e, str) else e.get("v", "") for e in items
+                     if isinstance(e, str) or not kinds or e.get("kind") in kinds]
+        except (OSError, ValueError, AttributeError, TypeError):
+            continue
     return [v.lower() for v in vals if len(v) >= 4]
 
 
@@ -140,6 +243,13 @@ def main():
         sys.exit(2)
     if why := loses_work(cmd):
         sys.stderr.write("secret_guard: BLOCKED: " + why + ". If it is really meant, the user runs it with `!`.\n")
+        sys.exit(2)
+    if why := pc_rules(cmd, cwd, cfg):
+        sys.stderr.write("secret_guard: BLOCKED: " + why + ".\n")
+        sys.exit(2)
+    if ai_trailer(cmd, cwd, cfg.get("no_ai_trailers")):
+        sys.stderr.write("secret_guard: BLOCKED: the user wants no AI co-author or session line in this repo's commits. "
+                         "Write the same message without those lines.\n")
         sys.exit(2)
     if not re.search(r"\bgit\b[^;&|]*\b(commit|push|add)\b", cmd):
         return
