@@ -258,6 +258,24 @@ comes from two things at once: the room knows the tune within two seconds, and t
   Claude in the plugin's controls for him to pick. The exciter and air chains in section 1 are a repair kit for a dull
   pickup take, used only when he picks them in a level-matched A/B, never a default.
 
+### 4a. Song tones on a NAM hardware amp (Beam Mini and similar, Dec 2026)
+- TONE3000 has amps, pedals and cabs, not song presets (a song-name search usually finds nothing). A song "preset" =
+  one capture + the amp's own post-FX + slot volume. Build it from the record's documented gear (interviews, Guitar
+  World, Guitar Player), never from "amp settings" blogs.
+- Small NAM amps load one full-rig (Amp + Cab) capture per slot, A2-Lite/Nano size. Filter search to Amp + Cab; a head
+  or pedal capture will not load. With a capture loaded, nothing but a noise gate goes before it.
+- Pick captures with: Amp + Cab type, A2 badge (or Nano/Lite tabs), many downloads, settings written in the
+  description, and few models or plainly named ones (CLEAN / CRUNCH / LEAD). Packs with dozens of mic blends confuse
+  a beginner on a phone.
+- Claude cannot drive the owner's phone. Fastest route: he signs in to tone3000.com in his browser, Claude favourites
+  the picks there (then checks the profile's Favorites tab), and he taps them from Favourites in the amp's app into
+  slots. Give per slot: capture name, model inside it, pickup, post-FX numbers. Level the slots by ear on day one:
+  capture volumes vary a lot.
+- Worked example (Free Bird, Beat It, Bekhayali, 5 slots): Beat It riff = Fender '65 Deluxe Reverb Boosted with Klon
+  (Lukather: small Fender Deluxe, drive backed off); Free Bird solo = Marshall JMP-50 Lead 1969 Plexi A2
+  (AmalgamAudio); slow intro and clean arpeggios = Fender Deluxe Reverb (A2) (sdatkinson); modern rock lead =
+  Marshall JCM800 2203 | 4x12 Marshall, model LEAD.
+
 ## 5. Hand-off
 Clean comp of the take (edits on the grid, crossfades, no clicks), DI and amped versions, beat map JSON, chord chart.
 SONG.md Status: "guitar recorded"; next: song-from-idea (if lyrics are open) or produce-arrange.
