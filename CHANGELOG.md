@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- music-studio (30 Dec 2026): new `tools/tone_match.py` ranks TONE3000 captures against a record's separated guitar by
+  measurement (gain, fizz, compression, top end) using the record's own melody; guitar-capture 4a now says measure before
+  favouriting, put guitar switch settings with the maker's chart in the slot list, and corrects the worked example
+  (the genre-guessed JCM800 LEAD ranked last of 12; EDGE ranked first).
 - music-studio guitar-capture 4a (30 Dec 2026): song tones on a NAM hardware amp. TONE3000 has no song presets, so a
   slot = one full-rig capture from the record's documented gear + post-FX; how to pick captures and load them through
   TONE3000 favourites when Claude cannot reach the phone; worked example for three songs.
