@@ -271,10 +271,22 @@ comes from two things at once: the room knows the tune within two seconds, and t
   the picks there (then checks the profile's Favorites tab), and he taps them from Favourites in the amp's app into
   slots. Give per slot: capture name, model inside it, pickup, post-FX numbers. Level the slots by ear on day one:
   capture volumes vary a lot.
-- Worked example (Free Bird, Beat It, Bekhayali, 5 slots): Beat It riff = Fender '65 Deluxe Reverb Boosted with Klon
-  (Lukather: small Fender Deluxe, drive backed off); Free Bird solo = Marshall JMP-50 Lead 1969 Plexi A2
-  (AmalgamAudio); slow intro and clean arpeggios = Fender Deluxe Reverb (A2) (sdatkinson); modern rock lead =
-  Marshall JCM800 2203 | 4x12 Marshall, model LEAD.
+- Measure before favouriting: never pick a capture for a song by its name or genre. Separate the record's guitar
+  (`demucs -n htdemucs_6s`, guitar stem), then run `tools/tone_match.py --ref guitar.wav --from A --to B --tone <slug>...`:
+  it fetches every model in each tone, plays the record's own melody through them and ranks them by gain (harmonics
+  5-10), fizz, compression and top end. Dec 2026 lesson: the genre guess for a Bollywood rock intro was a JCM800 "LEAD"
+  model; measured, it ranked last of 12 (far too much gain). The record sat at edge of breakup.
+- Gain is fixed by the capture; brightness is not. A dark record (4-8 kHz far below the mids) means neck pickup, tone
+  knob down and the amp's treble down, not a different capture.
+- Guitar settings go in the slot list too, in the maker's own words and chart, with physical directions ("lever all
+  the way towards the neck", "mini switch pushed towards the Tone knob"). Fetch the official switching chart image
+  from the maker's product page and attach it.
+- Records you cannot download stay "sourced from gear interviews, not measured"; say so in the list. Do not work
+  around a site's download block.
+- Worked example (Dec 2026, Beam Mini, Ibanez AZES40 HSS with dyna-MIX9): Beat It riff = Fender '65 Deluxe Reverb
+  Boosted with Klon (Lukather: small Fender Deluxe, drive backed off), bridge humbucker; Free Bird solo = Marshall JMP-50
+  Lead 1969 Plexi A2 (AmalgamAudio), bridge humbucker; Bekhayali opening (0:00-0:18) = Marshall JCM800 2203 | 4x12
+  Marshall, model EDGE (tone_match rank 1 of 12), neck sound, tone knob down; runner-up the Klon Deluxe tone.
 
 ## 5. Hand-off
 Clean comp of the take (edits on the grid, crossfades, no clicks), DI and amped versions, beat map JSON, chord chart.
