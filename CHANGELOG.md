@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- music-studio guitar-capture 4a (30 Dec 2026): song tones on a NAM hardware amp. TONE3000 has no song presets, so a
+  slot = one full-rig capture from the record's documented gear + post-FX; how to pick captures and load them through
+  TONE3000 favourites when Claude cannot reach the phone; worked example for three songs.
 - workflow (26 Dec 2026): the most repeated PC and wording rules are now code, after Anthropic's "Rethinking Claude Code
   best practices" (claude.dev, 16 Dec 2026: a rule that must hold belongs in a hook, not a prompt). `secret_guard` blocks
   commands that open a window on Windows and takes opt-in lists (drives kept free, blocked commands, repos without AI
