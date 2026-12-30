@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- design (30 Dec 2026): new `references/use-walk.md` and `tools/taste/press.mjs`. The gates judged pictures of an app, so one
+  that passed them still failed in use. The walk does five jobs as a stranger, then breaks them (Stop, Undo, offline, closing,
+  coming back); the press test finds controls that do nothing, answer late, are covered, or change the app for good.
 - music-studio (30 Dec 2026): new `tools/tone_match.py` ranks TONE3000 captures against a record's separated guitar by
   measurement (gain, fizz, compression, top end) using the record's own melody; guitar-capture 4a now says measure before
   favouriting, put guitar switch settings with the maker's chart in the slot list, and corrects the worked example

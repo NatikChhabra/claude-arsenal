@@ -109,6 +109,7 @@ Films and demos never ship on a score. Model reviewers rated four demos 7-10 tha
 | `references/video.md` | Video mode: thumbnails, Shorts/Reel covers, single and album covers, captions and overlays, composites, feed tests, blind readers |
 | `references/edit.md` | Video mode: motion for video, camera, sound feel, music levels, film look, video QC |
 | `references/first-impression.md` | before shipping any site, waitlist, app shell or hero: blind 5-second test, dead-startup audit, micro-detail checklist, real-speed scroll and throttled perf gate, waitlist-vs-login form, logo rule, review cap |
+| `references/use-walk.md` | before installing or releasing any app or tool: five jobs done as a stranger, then broken on purpose (Stop, Undo, offline, closing, coming back), ranked faults |
 | `references/launch-film.md` | Film mode: why our demos failed, the bar, 3D UI planes in HTML, VFX, sound design, the side-by-side reference gate |
 | `references/launch-refs.md` | the reference library: 12 launch films and the dev-tool sites to beat, with what to take from each |
 | `references/copy-tells-upstream.md` | taste-skill's catalogue of model-written copy tells (MIT), counted by `tools/taste/copy-lint.mjs` |
@@ -129,6 +130,7 @@ python ${CLAUDE_SKILL_DIR}/tools/paper_kit.py sheet|tape|stamp|mark OUT.png   # 
 python ${CLAUDE_SKILL_DIR}/tools/song_shape.py SONG.wav OUT.json   # a track's real loudness shape and silent gaps, for covers, Canvas and visualisers (video.md 7)
 node ${CLAUDE_SKILL_DIR}/tools/scene_frames.mjs page.html cues.json OUT [--at 2.5,9.3] [--blur 4] [--audio mix.wav --mp4 ad.mp4]   # page with render(t) -> exact frames, real motion blur (ads.md 9, launch-film.md 3)
 python ${CLAUDE_SKILL_DIR}/tools/ref_compare.py --ours cut.mp4 [--old last.mp4] --ref Name=ref.mp4 ... --out cmp/   # films: side-by-side sheet + measured gaps vs references (launch-film.md 7)
+node ${CLAUDE_SKILL_DIR}/tools/taste/press.mjs <http://localhost... | file.html> [--size 1440x900] [--first "js"]   # apps: presses every control; dead, late, covered or sticking ones (use-walk.md 3)
 node ${CLAUDE_SKILL_DIR}/tools/taste/copy-lint.mjs <page.html|draft.md ...>   # model-copy tells in pages, posts, scripts, READMEs; 0 FAIL
 ```
 
