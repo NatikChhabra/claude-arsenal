@@ -1,10 +1,10 @@
 # Use walk: does it work in the hand, not only on the picture
 
-Use when: an app or tool is about to be installed, shown or released, or someone says "it looks fine but it is annoying". The other gates judge a screen that stands still. This one judges five jobs done from start to end, with mistakes. Proved on a desktop AI app (Dec 2026) that passed the visual gates: one walk found 20 faults, four of them blocking (Undo that refused after a correction plus Stop; one press on an example that hid the navigation for good).
+Use when: an app or tool is about to be installed, shown or released, or someone says "it looks fine but it is annoying". The other gates judge a screen that stands still. This one judges five jobs done from start to end, with mistakes. Proved on a desktop AI app (Dec 2026) that passed the visual gates: one walk found 19 faults, four of them blocking (Undo that refused after a correction plus Stop; one press on an example that hid the navigation for good).
 
 ## 1. Set up
 
-- Walk the version people will get, from an empty profile. If it needs an account or a paid service, use a stand-in at real speed that writes the service's real messages, and say so in the report. A fault caused by the stand-in is not a fault: check each one against that before reporting.
+- Walk the version people will get, from an empty profile. If it needs an account or a paid service, use a stand-in at real speed that writes the service's real messages, and say so in the report. A fault caused by the stand-in is not a fault: check each one against that before reporting. Read your own press log too: we once reported a doubled row that we had made ourselves.
 - Two sizes: the owner's real screen and a small laptop (1366x768).
 - Record it. Draw the pointer on the page, keep a log line with seconds for every press, one still per step.
 - One browser stays open between steps and takes one command at a time, so you read each screen before you choose the next press. A script written beforehand walks the way the builder thinks.
