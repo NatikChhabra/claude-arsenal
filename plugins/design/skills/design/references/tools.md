@@ -66,6 +66,16 @@ node ${CLAUDE_SKILL_DIR}/tools/preflight.mjs <files|dirs ...> [--video]
   - Google Fonts links (fine for prototypes and artifacts; self-host in production).
 - Em dashes inside code comments and `.md` docs also trip it. Fix them anyway: the house rule bans em and en dashes in all visible text, and docs ship too.
 
+## press (every control, for real)
+
+```bash
+node ${CLAUDE_SKILL_DIR}/tools/taste/press.mjs <http://localhost... | path/to/index.html> [--size 1440x900] [--skip "regex"] [--first "js expression"] [--json]
+```
+- Presses each visible control from a fresh load. Reports NOTHING (no visible change in 1.5 s), SLOW (over 100 ms), COVERED, and STICKS (controls gone after a reload, so one press changed the app for good), plus page errors.
+- Local addresses and files only, and it skips labels that delete, pay, send, publish or sign out (`--skip` replaces that list). Point it at a throwaway profile: it changes app state for real.
+- `--first` reaches the screen under test after every load, for example `document.querySelector('.row').click()`.
+- About 3 seconds per control. Exit 1 when there is something to look at; NOTHING is right for a link to the page you are already on. When to use: `use-walk.md`.
+
 ## inspect (real browser)
 
 ```bash
